@@ -44,7 +44,7 @@
 
 | Phase | Scope | Status | Verification |
 |---|---|---|---|
-| 1 | Repository and project foundation | In progress | Client initialized and production build passed; Express server setup and initial folder verification remain |
+| 1 | Repository and project foundation | Done | Client production build, Express health endpoint, MongoDB Atlas connection, and clean Git pushes verified |
 | 2 | Database models and authentication | Not started | Registration, login, session and identity tests |
 | 3 | JWT and role-based authorization | Not started | 401, 403 and role access tests |
 | 4 | Crop and harvest batch backend | Not started | CRUD and business-rule tests |
@@ -57,7 +57,7 @@
 | 11 | Seed data, QA, README and commit audit | Not started | Full test checklist |
 | 12 | Production deployment and final submission | Not started | Live-site end-to-end verification |
 
-**Current state (2026-12-18):** Both repositories have been cloned locally. The client repository contained this tracker; the server repository was empty. Client initialization is complete: Next.js 16.5.3, React 19.3.1, JavaScript, App Router, `src/`, Tailwind CSS 4.3.3 and npm. The development server returned HTTP 200 on `http://localhost:3001` (port 3000 was already occupied). `npm run build` completed successfully, including compilation, type validation, page-data collection and static generation. Express server initialization and verification are still pending. The local client currently also has an automatically generated `AGENTS.md`; inspect it before deciding whether to keep or commit it.
+**Current state (2026-12-18):** Both repositories are cloned locally. Client initialization is complete: Next.js 16.5.3, React 19.3.1, JavaScript, App Router, `src/`, Tailwind CSS 4.3.3 and npm. The client development server returned HTTP 200 on `http://localhost:3001` (port 3000 was already occupied), and `npm run build` completed successfully. The server is initialized with Express, CORS and dotenv; `GET /api/health` returned a successful health response on port 5000. MongoDB Atlas connected successfully through Mongoose before the Express listener started. Server commit 1 (`40e782c`, backend initialization) and commit 2 (`37059af`, MongoDB Atlas integration) were pushed to GitHub; the working tree was clean after the second push. Server commit target: 2/12. Client commit target: 20+; verify the actual client history before reporting its count. The local client previously had an automatically generated `AGENTS.md`; inspect it before deciding whether to keep or commit it.
 
 ## 5. Assignment requirements checklist
 
@@ -275,14 +275,15 @@ Comments must describe the actual code. Do not use Bangla comments, emojis, fake
 | Date | Phase / part | Work completed | Checks performed | Result |
 |---|---|---|---|---|
 | 2026-12-18 | Initial inspection and project decisions | Confirmed both GitHub repositories exist. Client repository contains this tracker only; server repository is empty. User confirmed NabannaMart as the product brand, npm as package manager, and Bangla/English toggle as optional after mandatory features. | Repository metadata and main-branch tree checks; tracker content review; user decisions | Decisions recorded |
-| 2026-12-18 | Phase 2 — Server foundation | Initialized the server npm project; installed Express, CORS, dotenv, Mongoose, Better Auth and nodemon. Created the planned initial `src/config`, `src/middlewares` and feature module folders, plus `src/app.js`, `src/server.js`, `.gitignore` and `.env.example`. | `npm audit` returned 0 vulnerabilities after pinning nodemon to 3.1.11. User verified `GET /api/health` returns `success: true` and `message: Server is healthy` on port 5000. | Server foundation and health endpoint verified; database connection not yet configured |
+| 2026-12-18 | Phase 2 — Server foundation | Initialized the server npm project; installed Express, CORS, dotenv, Mongoose, Better Auth and nodemon. Created the planned initial `src/config`, `src/middlewares` and feature module folders, plus `src/app.js`, `src/server.js`, `.gitignore` and `.env.example`. | `npm audit` returned 0 vulnerabilities after pinning nodemon to 3.1.11. User verified `GET /api/health` returns `success: true` and `message: Server is healthy` on port 5000. | Express foundation and health endpoint verified |
+| 2026-12-18 | Phase 2 — MongoDB Atlas integration | Added `src/config/db.js`, updated `src/server.js` to await the database connection before listening, and added a safe placeholder `MONGODB_URI` to `.env.example`. Committed and pushed as `37059af` (`feat: connect MongoDB Atlas with Mongoose`). | User verified `MongoDB connected successfully` and `NabannaMart server running on port 5000`; `git check-ignore .env` confirmed `.env` is ignored; staged file review contained only `.env.example`, `src/config/db.js` and `src/server.js`; `git status` reported a clean working tree after push. | MongoDB connection verified; server commit count 2/12 |
 | 2026-12-18 | Phase 1 — Client initialization | Cloned client and empty server repositories locally. Initialized client with Next.js 16.5.3, React 19.3.1, JavaScript, App Router, `src/`, Tailwind CSS 4.3.3 and npm. Restored `PROJECT_TRACKER.md` after scaffolding. | `npm run dev` served the home page with HTTP 200 on port 3001; `npm run build` completed successfully. No build errors; npm audit reported 0 vulnerabilities during setup. | Client setup and production build verified |
 
 ### Current next actions
 
-1. Configure and verify the MongoDB Atlas connection without exposing credentials.
-2. Inspect the generated client `AGENTS.md` and current Git changes; preserve the tracker and avoid committing generated or unintended files without review.
-3. Build and test the authentication foundation, then implement role-based authorization.
+1. Inspect the generated client `AGENTS.md` and current Git changes; preserve the tracker and avoid committing generated or unintended files without review.
+2. Confirm the exact BetterAuth version and supported MongoDB adapter integration before configuring authentication.
+3. Implement the shared user identity and role/profile model strategy, then test registration and login before building role middleware.
 
 ## 10. Decisions and blockers
 
