@@ -274,22 +274,22 @@ Comments must describe the actual code. Do not use Bangla comments, emojis, fake
 
 | Date | Phase / part | Work completed | Checks performed | Result |
 |---|---|---|---|---|
-| 2026-12-18 | Initial inspection and branding | Confirmed both GitHub repositories exist. Client repository contains this tracker only; server repository is empty. User confirmed NabannaMart as the product brand while retaining KrishiHaat as the assignment concept identity. | Repository metadata and main-branch tree checks; tracker content review | Branding decision recorded; application setup not yet completed |
+| 2026-12-18 | Initial inspection and project decisions | Confirmed both GitHub repositories exist. Client repository contains this tracker only; server repository is empty. User confirmed NabannaMart as the product brand, npm as package manager, and Bangla/English toggle as optional after mandatory features. | Repository metadata and main-branch tree checks; tracker content review; user decisions | Decisions recorded; application setup not yet completed |
 
 ### Current next actions
 
-1. Initialize and verify the client and server project foundations.
-2. Use npm unless the user has an existing package-manager preference or lockfile.
-3. Keep the required interface in English initially; consider the optional Bangla/English toggle only after mandatory features.
-4. Update this tracker after the setup commands and checks have been completed.
+1. Initialize the client with Next.js App Router, JavaScript, Tailwind CSS and npm.
+2. Initialize the server with Node.js and Express using npm.
+3. Verify both local applications start successfully and confirm the initial folder structures.
+4. Update this tracker after setup commands and checks have been completed.
 
 ## 10. Decisions and blockers
 
 | Item | Current decision / blocker | Resolution |
 |---|---|---|
 | Product name | NabannaMart is the user-confirmed product brand; KrishiHaat remains the assignment concept name | Resolved |
-| Package manager | Not confirmed | Recommend npm |
-| UI language | English for initial mandatory implementation | Optional bilingual toggle later |
+| Package manager | npm (user-confirmed) | Resolved |
+| UI language | English as the initial/default interface language; Bangla/English toggle is an optional feature after mandatory requirements | Resolved |
 | Local environment | User's computer is not directly accessible from this GitHub inspection | Provide commands and verify outputs shared by the user |
 | API keys and credentials | Not supplied and must remain private | User configures local environment files; never send secrets in chat |
 
