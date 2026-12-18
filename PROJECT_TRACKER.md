@@ -1,11 +1,12 @@
-# KrishiHaat — Project Plan & Progress Tracker
+# NabannaMart — Project Plan & Progress Tracker
 
 > Single source of truth for the Assignment 10 implementation. Update this file after every completed phase or meaningful milestone. A task is only marked **Done** after implementation and verification.
 
 ## 1. Project identity
 
 - **Assignment:** Assignment 10 — KrishiHaat (Category 0008)
-- **Product name:** KrishiHaat (working product name from the assignment brief)
+- **Product name:** NabannaMart (user-confirmed brand)
+- **Assignment concept:** KrishiHaat (Category 0008 brief; implemented under the NabannaMart brand)
 - **Client repository:** https://github.com/saaikot/NabannaMart-client
 - **Server repository:** https://github.com/saaikot/NabannaMart-server
 - **Frontend:** Next.js App Router, JavaScript
@@ -273,21 +274,20 @@ Comments must describe the actual code. Do not use Bangla comments, emojis, fake
 
 | Date | Phase / part | Work completed | Checks performed | Result |
 |---|---|---|---|---|
-| 2026-12-18 | Initial inspection | Confirmed both GitHub repositories exist and have write access; both repositories are empty. Created this project tracker as the first project document. | Repository metadata and main-branch tree checks | Tracker created; application setup not yet completed |
+| 2026-12-18 | Initial inspection and branding | Confirmed both GitHub repositories exist. Client repository contains this tracker only; server repository is empty. User confirmed NabannaMart as the product brand while retaining KrishiHaat as the assignment concept identity. | Repository metadata and main-branch tree checks; tracker content review | Branding decision recorded; application setup not yet completed |
 
 ### Current next actions
 
-1. Confirm the product branding: KrishiHaat (assignment name) or NabannaMart (repository name).
-2. Confirm the preferred package manager: npm is the default recommendation.
-3. Confirm whether the user wants the site in English only initially or wants the optional Bangla/English toggle later.
-4. Initialize and verify the client and server project foundations.
-5. Update this tracker after the setup commands and checks have been completed.
+1. Initialize and verify the client and server project foundations.
+2. Use npm unless the user has an existing package-manager preference or lockfile.
+3. Keep the required interface in English initially; consider the optional Bangla/English toggle only after mandatory features.
+4. Update this tracker after the setup commands and checks have been completed.
 
 ## 10. Decisions and blockers
 
 | Item | Current decision / blocker | Resolution |
 |---|---|---|
-| Product name | Assignment says KrishiHaat; repositories say NabannaMart | Await user confirmation |
+| Product name | NabannaMart is the user-confirmed product brand; KrishiHaat remains the assignment concept name | Resolved |
 | Package manager | Not confirmed | Recommend npm |
 | UI language | English for initial mandatory implementation | Optional bilingual toggle later |
 | Local environment | User's computer is not directly accessible from this GitHub inspection | Provide commands and verify outputs shared by the user |
