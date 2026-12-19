@@ -45,8 +45,8 @@
 | Phase | Scope | Status | Verification |
 |---|---|---|---|
 | 1 | Repository and project foundation | Done | Client production build, Express health endpoint, MongoDB Atlas connection, and clean Git pushes verified |
-| 2 | Database models and authentication | Not started | Registration, login, session and identity tests |
-| 3 | JWT and role-based authorization | Not started | 401, 403 and role access tests |
+| 2 | Database models and authentication | In progress | Better Auth registration and Buyer defaults verified; login and business models remain |
+| 3 | JWT and role-based authorization | In progress | JWT signature verification, Buyer access, and 401/403 role checks verified; production integration remains |
 | 4 | Crop and harvest batch backend | Not started | CRUD and business-rule tests |
 | 5 | Public website and batch browsing UI | Not started | Responsive and functional UI checks |
 | 6 | Buyer ordering workflow | Not started | Server-side order validation tests |
@@ -57,7 +57,7 @@
 | 11 | Seed data, QA, README and commit audit | Not started | Full test checklist |
 | 12 | Production deployment and final submission | Not started | Live-site end-to-end verification |
 
-**Current state (2026-12-18):** Both repositories are cloned locally. Client initialization is complete: Next.js 16.5.3, React 19.3.1, JavaScript, App Router, `src/`, Tailwind CSS 4.3.3 and npm. The client development server returned HTTP 200 on `http://localhost:3001` (port 3000 was already occupied), and `npm run build` completed successfully. The server is initialized with Express, CORS and dotenv; `GET /api/health` returned a successful health response on port 5000. MongoDB Atlas connected successfully through Mongoose before the Express listener started. Server commit 1 (`40e782c`, backend initialization) and commit 2 (`37059af`, MongoDB Atlas integration) were pushed to GitHub; the working tree was clean after the second push. Server commit target: 2/12. Client commit target: 20+; verify the actual client history before reporting its count. The local client previously had an automatically generated `AGENTS.md`; inspect it before deciding whether to keep or commit it.
+**Current state (2026-12-19):** Client initialization remains verified: Next.js 16.5.3, React 19.3.1, JavaScript, App Router, `src/`, Tailwind CSS 4.3.3 and npm. The client development server returned HTTP 200 on `http://localhost:3001` (port 3000 was already occupied), and `npm run build` completed successfully. Server foundation and MongoDB Atlas connection are verified; `GET /api/health` returns success on port 5000. Better Auth 1.7.30 with the MongoDB adapter and JWT plugin is configured. Buyer registration was verified with default role `buyer` and operator status `not_applied`; authenticated `/api/auth/token` issuance and JWKS availability were verified. `jose` is installed, and `verifyToken`, `verifyUser`, `verifyOperator`, and `verifyAdmin` middleware are implemented. Temporary test routes verified a valid Buyer token (200), missing/invalid token (401), and Buyer denial on Operator/Admin routes (403). The updated auth configuration and health check were verified after setting the allowed role/status values and JWT issuer, audience and 15-minute expiry. Login testing, role-administration workflow, business models, and production route integration remain incomplete. Server commits 1 (`40e782c`) and 2 (`37059af`) were pushed; later authentication changes are still uncommitted. Server commit target: 2/12. Client commit target: 20+; verify actual client history before reporting its count. The local client previously had an automatically generated `AGENTS.md`; inspect it before deciding whether to keep or commit it.
 
 ## 5. Assignment requirements checklist
 
@@ -278,12 +278,15 @@ Comments must describe the actual code. Do not use Bangla comments, emojis, fake
 | 2026-12-18 | Phase 2 — Server foundation | Initialized the server npm project; installed Express, CORS, dotenv, Mongoose, Better Auth and nodemon. Created the planned initial `src/config`, `src/middlewares` and feature module folders, plus `src/app.js`, `src/server.js`, `.gitignore` and `.env.example`. | `npm audit` returned 0 vulnerabilities after pinning nodemon to 3.1.11. User verified `GET /api/health` returns `success: true` and `message: Server is healthy` on port 5000. | Express foundation and health endpoint verified |
 | 2026-12-18 | Phase 2 — MongoDB Atlas integration | Added `src/config/db.js`, updated `src/server.js` to await the database connection before listening, and added a safe placeholder `MONGODB_URI` to `.env.example`. Committed and pushed as `37059af` (`feat: connect MongoDB Atlas with Mongoose`). | User verified `MongoDB connected successfully` and `NabannaMart server running on port 5000`; `git check-ignore .env` confirmed `.env` is ignored; staged file review contained only `.env.example`, `src/config/db.js` and `src/server.js`; `git status` reported a clean working tree after push. | MongoDB connection verified; server commit count 2/12 |
 | 2026-12-18 | Phase 1 — Client initialization | Cloned client and empty server repositories locally. Initialized client with Next.js 16.5.3, React 19.3.1, JavaScript, App Router, `src/`, Tailwind CSS 4.3.3 and npm. Restored `PROJECT_TRACKER.md` after scaffolding. | `npm run dev` served the home page with HTTP 200 on port 3001; `npm run build` completed successfully. No build errors; npm audit reported 0 vulnerabilities during setup. | Client setup and production build verified |
+| 2026-12-19 | Phase 2/3 — Better Auth, JWT and role middleware foundation | Configured Better Auth with the MongoDB adapter, email/password registration, server-owned Buyer default role and operator verification status, and the JWT plugin. Installed `jose`; implemented JWT signature/issuer/audience/expiry verification plus Buyer, Operator and Admin authorization middleware. Added temporary test routes. | User verified MongoDB/server startup, health endpoint, Buyer registration defaults, `/api/auth/token`, JWKS, valid protected and Buyer routes, invalid/missing token responses (401), and Buyer access denial on Operator/Admin routes (403). Updated auth config and reran protected/Buyer tests successfully. | Authentication foundation and tested authorization paths working; login, role administration, production integration and full review remain open |
 
 ### Current next actions
 
-1. Inspect the generated client `AGENTS.md` and current Git changes; preserve the tracker and avoid committing generated or unintended files without review.
-2. Confirm the exact BetterAuth version and supported MongoDB adapter integration before configuring authentication.
-3. Implement the shared user identity and role/profile model strategy, then test registration and login before building role middleware.
+1. Review the complete current server auth files together (`auth.js`, `auth.middleware.js`, `app.js`, `server.js`) and confirm the Better Auth JWT claims match the middleware expectations.
+2. Implement a secure server-side Admin workflow for operator approval/rejection and controlled role assignment; never accept privileged role/status values from public input.
+3. Test login, session handling, registration input rejection for privileged fields, and role changes; then remove temporary test routes.
+4. Implement the five business data models and their indexes, starting with the BetterAuth-compatible user identity strategy.
+5. Inspect the generated client `AGENTS.md` and current Git changes before making client commits.
 
 ## 10. Decisions and blockers
 
