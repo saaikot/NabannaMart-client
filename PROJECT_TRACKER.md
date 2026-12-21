@@ -17,7 +17,7 @@
 | 11 | Seed data, QA, README and commit audit | Not started | Full test checklist |
 | 12 | Production deployment and final submission | Not started | Live-site end-to-end verification |
 
-**Current state (2026-12-19):** Client initialization remains verified: Next.js 16.5.3, React 19.3.1, JavaScript, App Router, `src/`, Tailwind CSS 4.3.3 and npm. The client development server returned HTTP 200 on `http://localhost:3001` (port 3000 was already occupied), and `npm run build` completed successfully. Server foundation and MongoDB Atlas connection are verified; `GET /api/health` returns success on port 5000. Better Auth 1.7.30 with the MongoDB adapter and JWT plugin is configured. Buyer registration was verified with default role `buyer` and operator status `not_applied`; authenticated `/api/auth/token` issuance and JWKS availability were verified. `jose` is installed, and `verifyToken`, `verifyUser`, `verifyOperator`, and `verifyAdmin` middleware are implemented. Temporary test routes verified a valid Buyer token (200), missing/invalid token (401), and Buyer denial on Operator/Admin routes (403). The middleware loads the current role and operator verification status from the BetterAuth `user` collection before authorization. The user verified the health endpoint and `/api/auth/ok` after the authentication changes. `.env` is ignored by Git, `.env.example` contains placeholders only, and the accidental root-level file was removed before staging. Authentication changes were reviewed, staged without `.env`, committed and pushed as `6d0de42` (`feat: implement Better Auth and JWT role authorization`); the user verified the working tree is clean and local `main` matches `origin/main`. Login testing, role-administration workflow, business models, and production route integration remain incomplete. Server commits 1 (`40e782c`), 2 (`37059af`) and 3 (`6d0de42`) are pushed. Server commit target: 3/12. Client commit target: 20+; verify actual client history before reporting its count. The local client previously had an automatically generated `AGENTS.md`; inspect it before deciding whether to keep or commit it.
+**Current state (2026-12-21):** Client initialization remains verified: Next.js 16.5.3, React 19.3.1, JavaScript, App Router, `src/`, Tailwind CSS 4.3.3 and npm. The client development server returned HTTP 200 on `http://localhost:3001` (port 3000 was already occupied), and `npm run build` completed successfully. Server foundation and MongoDB Atlas connection are verified; `GET /api/health` returns success on port 5000. Better Auth 1.7.30 with the MongoDB adapter and JWT plugin is configured. Buyer registration was verified with default role `buyer` and operator status `not_applied`; authenticated `/api/auth/token` issuance and JWKS availability were verified. `jose` is installed, and `verifyToken`, `verifyUser`, `verifyOperator`, and `verifyAdmin` middleware are implemented. Temporary test routes verified a valid Buyer token (200), missing/invalid token (401), and Buyer denial on Operator/Admin routes (403). The middleware loads the current role and operator verification status from the BetterAuth `user` collection before authorization. The user verified the health endpoint and `/api/auth/ok` after the authentication changes. `.env` is ignored by Git, `.env.example` contains placeholders only, and the accidental root-level file was removed before staging. Authentication changes were reviewed, staged without `.env`, committed and pushed as `6d0de42` (`feat: implement Better Auth and JWT role authorization`); the user verified the working tree is clean and local `main` matches `origin/main`. Login testing, role-administration workflow, business models, and production route integration remain incomplete. Server commits 1 (`40e782c`), 2 (`37059af`) and 3 (`6d0de42`) are pushed. Server commit target: 3/12. Client commit target: 20+; verify actual client history before reporting its count. The local client previously had an automatically generated `AGENTS.md`; inspect it before deciding whether to keep or commit it.
 
 - Client and Server repositories are connected to their respective GitHub repositories.
 - Client uses Next.js 16.5.3, React 19.3.1, Tailwind CSS 4.3.3 and JavaScript.
@@ -27,9 +27,10 @@
 - Buyer protected-route access tested successfully.
 - Admin restriction tested successfully for a normal buyer account.
 - Premium responsive public homepage implemented.
-- Client ESLint check and production build both passed.
+- Better Auth client configuration, shared login/register form, Buyer/Farmer Group registration pages, and session dashboard with JWT test action have been added to the client repository in commit `ed9bda5` (`feat: integrate Better Auth login and registration`). Local pull, dependency installation, lint/build, and live auth-flow verification are still pending.
 - Admin provisioning script created, but execution is pending until a normal account can be registered.
-- Client landing-page changes are awaiting their first application-code commit.
+- Client landing page committed as `b9b63ff`.
+- Better Auth login/register UI and client configuration committed as `ed9bda5`; local installation and verification are pending.
 
 ## 9. Progress log
 
@@ -43,11 +44,11 @@
 
 ### Current next actions
 
-1. Implement a Buyer-only Operator application endpoint that changes only `operatorVerificationStatus` to `pending`; do not allow public role assignment.
-2. Implement Admin-only endpoints to list pending Operator applications and approve/reject them with server-controlled role/status updates.
-3. Test login, session handling, registration input rejection for privileged fields, and role changes; then remove temporary test routes.
-4. Implement the five business data models and their indexes, starting with the BetterAuth-compatible user identity strategy.
-5. Inspect the generated client `AGENTS.md` and current Git changes before making client commits.
+1. Pull the latest client commit `ed9bda5`, install the new Better Auth dependency, and run lint/build.
+2. Configure `NEXT_PUBLIC_API_URL` locally if the API is not running at `http://localhost:5000`; test Buyer and Farmer Group registration, login, session, and JWT protected API access.
+3. Fix any issues found in local verification and commit/push the verified result.
+4. Implement a Buyer-only Operator application endpoint and Admin-only approval/rejection endpoints.
+5. Implement the five business data models and their indexes, starting with the BetterAuth-compatible user identity strategy.
 
 ## 10. Decisions and blockers
 
@@ -83,9 +84,10 @@
 
 | No. | Commit | Description |
 |---|---|---|
-| 1 | Pending | feat: build NabannaMart landing page |
+| 1 | `b9b63ff` | feat: build NabannaMart landing page |
+| 2 | `ed9bda5` | feat: integrate Better Auth login and registration |
 
-**Client progress: Initial application-code commit pending.**
+**Client progress: 2 meaningful commits recorded.**
 
 Targets:
 - Client: minimum 20 meaningful commits.
@@ -109,10 +111,8 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Admin provisioning script syntax check.
 
 ### In progress
-- Client Git commit and push.
-- BetterAuth client integration.
-- Registration and login interfaces.
-- Complete role-based authentication flow.
+- Pull and verify Better Auth client integration.
+- Complete role-based authentication flow and test Buyer/Farmer Group registration.
 - Admin account provisioning.
 
 ### Not started
