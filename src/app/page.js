@@ -4,12 +4,12 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import { GuestOnly } from "@/components/layout/SessionActions";
 
 const categories = [
-  { icon: "🌾", name: "Rice & Grains", bn: "চাল ও শস্য" },
-  { icon: "🥔", name: "Vegetables", bn: "শাকসবজি" },
-  { icon: "🥭", name: "Fresh Fruits", bn: "তাজা ফল" },
-  { icon: "🫘", name: "Pulses", bn: "ডাল ও বীজ" },
+  { icon: "🌾", name: "Rice & Grains", bn: "চাল ও শস্য", slug: "grains" },
+  { icon: "🥔", name: "Vegetables", bn: "শাকসবজি", slug: "vegetables" },
+  { icon: "🥭", name: "Fresh Fruits", bn: "তাজা ফল", slug: "fruits" },
+  { icon: "🫘", name: "Pulses", bn: "ডাল ও বীজ", slug: "pulses" },
   { icon: "🌶️", name: "Spices", bn: "মসলা" },
-  { icon: "🥬", name: "Organic Produce", bn: "জৈব পণ্য" },
+  { icon: "🥬", name: "Organic Produce", bn: "জৈব পণ্য", slug: "organic" },
 ];
 
 const benefits = [
@@ -62,7 +62,7 @@ export default function Home() {
             </p>
 
             <div className="hero-actions">
-              <Link href="#categories" className="primary-button">
+              <Link href="/marketplace" className="primary-button">
                 Explore the marketplace <span>↗</span>
               </Link>
               <a href="#how-it-works" className="secondary-button">
@@ -123,7 +123,7 @@ export default function Home() {
           <div className="category-grid">
             {categories.map((category) => (
               <Link
-                href="#about"
+                href={`/marketplace?category=${category.slug}`}
                 className="category-card"
                 key={category.name}
               >
