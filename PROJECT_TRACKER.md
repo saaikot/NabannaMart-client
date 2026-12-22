@@ -171,3 +171,33 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Homepage category cards now open their matching marketplace category. The hero Explore button and main navigation Marketplace link open the catalog.
 - Commits pushed to server: `db8db8a`, `576fc80`, `29442ac`, `a5f4cd3`, `34d74b7`. Commits pushed to client: `5edbcaf`, `bb28adb`, `43a0881`, `8634de0`.
 - Pending local verification: pull both repositories, run the crop seed script, verify `GET /api/crops`, then run client lint/build and test category filtering/search. This milestone is implemented but is not marked verified until those checks pass.
+
+
+## 19. Harvest batch backend — 2026-12-22
+
+- Added the Mongoose Batch model with crop reference, operator identity, district, title, description, unit price, quantity, available quantity, harvest date, organic flag and listing status.
+- Added public `GET /api/batches` with server-side search, crop category and district filtering, organic filtering, sorting (newest, price ascending/descending, harvest soonest), and fixed 9-item pagination.
+- Added public `GET /api/batches/:id` for batch details.
+- Added protected `POST /api/batches`. It verifies the JWT, reloads the operator role and verification state from MongoDB, blocks unverified operators, validates the selected active crop and listing data, and uses the operator's saved district.
+- Split operator account authorization from operator verification authorization so the application can show pending verification while batch creation remains blocked.
+- Server commits pushed: `6969325`, `278431a`, `9c6a51b`, `a40e7e7`.
+- Local pull, syntax checks, API tests and a verified-operator create test are pending. Do not mark this backend milestone verified until the user runs those checks.
+
+## 20. Batch marketplace and operator creation UI — 2026-12-22
+
+- Marketplace now requests live batch listings and shows title, crop, district, farmer group, price, available quantity and harvest date. Added sorting and 9-item pagination. If there are no active batches yet, the crop catalog remains visible as a useful fallback.
+- Added batch detail route `/marketplace/[id]`.
+- Added verified operator batch creation page `/dashboard/batches/new`, including crop selection, title, description, price, quantity, harvest date and organic flag. It requests a JWT through the existing Better Auth client and submits to the protected server endpoint.
+- Added a dashboard shortcut for verified Farmer Group accounts. Unverified operators see the verification notice and cannot access the form.
+- Client commits pushed: marketplace integration `f64f807`, dashboard shortcut `dfd8da3`, styles `67e5745`, operator form `0fceeaf`, batch details `0945dd0`.
+- Local lint/build and browser verification are pending. Order placement and payment are intentionally not represented as working yet; the detail page clearly indicates that buyer ordering is a later milestone.
+
+**Current role contract:** `user` (Buyer), `operator` (Farmer Group), and `admin`. Older tracker entries that say `buyer` or `not_applied` describe an earlier plan and are superseded by the current implementation.
+
+## 21. Immediate verification checklist
+
+1. Pull server and client main branches.
+2. Run server syntax checks and restart the API; verify `GET /api/batches` returns a successful empty list before any operator has published a batch.
+3. Run client `npm run lint` and `npm run build`.
+4. Register a Farmer Group test account, provision it as verified using the admin workflow once that workflow is implemented, then create a batch and confirm it appears in Marketplace and its detail page.
+5. Do not count the batch creation workflow as end-to-end verified until the above checks pass.
