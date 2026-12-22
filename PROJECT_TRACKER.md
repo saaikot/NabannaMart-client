@@ -154,3 +154,11 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Commits: `5dff9d7` (session-aware actions component), `a9e6ace` (homepage action and CTA fix).
 - These homepage changes are pushed; local lint/build and browser verification are still required after pull.
 - Note: marketplace browsing, crop details and ordering routes have not yet been implemented. Until those features are built, authenticated marketplace entry points intentionally lead to the account dashboard rather than a nonexistent registration page.
+
+
+## 17. Homepage navigation correction — 2026-12-22
+
+- Corrected the previous routing workaround: homepage hero CTA now scrolls to the marketplace categories, category cards navigate to the About section, and the story link navigates to How it Works. These links no longer send every click to the dashboard or registration page.
+- Guest-only account creation CTA remains hidden while a user is signed in.
+- Commit: `d78cfcb` (`fix: keep homepage navigation on intended sections`).
+- Local lint/build and browser checks remain pending after pull. Marketplace routes are still planned work and will be implemented as actual pages rather than redirecting unrelated clicks to the welcome/dashboard page.
