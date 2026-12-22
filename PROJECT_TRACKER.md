@@ -137,3 +137,11 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Current client history includes landing page commit `361e328`, auth integration commit `ed9bda5`, and tracker commit `dcef7c6`. The user has pulled these changes locally.
 - Assignment deadline shown in the user's course page: **23 December 2026**. Prioritize required end-to-end functionality and stable submission over optional polish. Keep each feature small, test it, update this tracker, then commit and push immediately.
 - Immediate next milestone: diagnose the client session redirect, fix and verify persistent login; then implement the required business collections and the highest-priority buyer/operator/admin workflows. Do not mark a phase Done until its stated checks pass.
+
+## 15. Session-aware homepage navigation — 2026-12-22
+
+- Diagnosed the reported “auto logout” appearance: the homepage header was hard-coded to always show “Log in” and “Get started”, even when a valid Better Auth session existed. The user had already confirmed that `/api/auth/get-session` returned a valid session; the homepage was not displaying that state.
+- Added `src/components/layout/SiteHeader.js`, which reads Better Auth session state and displays “My account” and “Sign out” for an authenticated user, and “Log in” / “Get started” for a visitor.
+- Replaced the static homepage header with the shared session-aware header.
+- GitHub commits: `a481d1b` (session-aware header) and `acc004b` (homepage integration).
+- Local lint/build and browser verification are pending after the user pulls the latest client changes. Do not claim the UI fix is verified until those checks pass.
