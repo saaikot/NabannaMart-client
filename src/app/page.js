@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import SiteHeader from "@/components/layout/SiteHeader";
+import { GuestOnly, SessionLink } from "@/components/layout/SessionActions";
 
 const categories = [
   { icon: "🌾", name: "Rice & Grains", bn: "চাল ও শস্য" },
@@ -61,9 +62,9 @@ export default function Home() {
             </p>
 
             <div className="hero-actions">
-              <Link href="/register" className="primary-button">
+              <SessionLink href="/register" className="primary-button">
                 Explore the marketplace <span>↗</span>
-              </Link>
+              </SessionLink>
               <a href="#how-it-works" className="secondary-button">
                 Discover how it works <span>↓</span>
               </a>
@@ -121,7 +122,7 @@ export default function Home() {
 
           <div className="category-grid">
             {categories.map((category) => (
-              <Link
+              <SessionLink
                 href="/register"
                 className="category-card"
                 key={category.name}
@@ -130,7 +131,7 @@ export default function Home() {
                 <strong>{category.name}</strong>
                 <small>{category.bn}</small>
                 <span className="category-arrow">↗</span>
-              </Link>
+              </SessionLink>
             ))}
           </div>
         </div>
@@ -166,9 +167,9 @@ export default function Home() {
               begins with trust, fair opportunities and access to the right
               market.
             </p>
-            <Link href="/register" className="text-link">
+            <SessionLink href="/register" className="text-link">
               Be part of the community <span>↗</span>
-            </Link>
+            </SessionLink>
           </div>
         </div>
       </section>
@@ -200,6 +201,7 @@ export default function Home() {
         </div>
       </section>
 
+      <GuestOnly>
       <section className="cta-section">
         <div className="container cta-content">
           <span className="section-kicker">LET&apos;S GROW TOGETHER</span>
@@ -213,6 +215,7 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      </GuestOnly>
 
       <footer className="site-footer">
         <div className="container footer-content">
