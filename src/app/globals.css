@@ -885,3 +885,45 @@ a {
   .dashboard-profile { grid-template-columns: 1fr; }
   .dashboard-api { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Marketplace and crop catalog */
+.marketplace-page { min-height: 100vh; background: #fafaf6; }
+.marketplace-hero { padding: 78px 0 72px; background: #edf0e7; }
+.marketplace-hero h1 { margin: 16px 0 10px; font: 400 clamp(42px, 6vw, 66px)/1.08 Georgia, serif; letter-spacing: -2px; }
+.marketplace-hero p { color: #778174; font-size: 14px; line-height: 1.8; }
+.marketplace-search { display: flex; align-items: center; gap: 12px; width: min(100%, 560px); min-height: 54px; margin-top: 28px; padding: 0 17px; border: 1px solid #dfe4d9; background: white; }
+.marketplace-search span { color: #94753f; font-size: 24px; }
+.marketplace-search input { flex: 1; min-width: 0; border: 0; outline: 0; color: #183b2a; font: inherit; font-size: 13px; }
+.marketplace-content { padding-top: 65px; padding-bottom: 85px; }
+.marketplace-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+.marketplace-heading h2 { margin: 12px 0 0; font: 400 36px Georgia, serif; }
+.marketplace-count { color: #7b8377; font-size: 12px; }
+.marketplace-filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 27px 0 32px; }
+.market-filter { min-height: 39px; padding: 0 15px; border: 1px solid #dfe4d9; border-radius: 3px; background: white; color: #536454; font-size: 11px; font-weight: 700; cursor: pointer; }
+.market-filter.active { border-color: #173e2b; background: #173e2b; color: white; }
+.crop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.crop-card { overflow: hidden; border: 1px solid #e7e9df; background: white; transition: transform .2s, box-shadow .2s; }
+.crop-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px #183b2a10; }
+.crop-art { min-height: 170px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; background: #e9eddf; }
+.crop-art > span { font-size: 54px; }
+.crop-art small { color: #536454; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+.crop-art-vegetables { background: #e4eddf; }
+.crop-art-fruits { background: #f4eadb; }
+.crop-art-pulses { background: #eee9dc; }
+.crop-art-spices { background: #f2e6dc; }
+.crop-art-organic { background: #e1ede4; }
+.crop-card-body { padding: 19px; }
+.crop-origin { color: #9b793c; font-size: 8px; font-weight: 800; letter-spacing: 1.3px; }
+.crop-card h3 { margin: 9px 0; font: 400 23px Georgia, serif; }
+.crop-card p { min-height: 58px; margin: 0; color: #7b8377; font-size: 11px; line-height: 1.7; }
+.crop-card-bottom { display: flex; justify-content: space-between; gap: 8px; margin-top: 17px; padding-top: 13px; border-top: 1px solid #edf0e7; color: #687568; font-size: 9px; }
+.crop-card-bottom span:last-child { color: #9b793c; }
+.marketplace-message, .marketplace-empty { padding: 48px 20px; border: 1px solid #e7e9df; background: white; color: #778174; text-align: center; font-size: 13px; line-height: 1.7; }
+.marketplace-message.error { border-color: #efcaca; color: #a12d2d; }
+.marketplace-empty > span { font-size: 36px; }
+.marketplace-empty h3 { margin: 12px 0 6px; color: #183b2a; font: 400 25px Georgia, serif; }
+.marketplace-empty p { margin: 0; }
+.marketplace-back { margin-top: 38px; color: #94753f; font-size: 12px; font-weight: 700; }
+@media (max-width: 900px) { .crop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .marketplace-hero { padding: 55px 0; } .marketplace-content { padding-top: 45px; } .marketplace-heading { align-items: flex-start; flex-direction: column; } .crop-grid { grid-template-columns: 1fr; } }
