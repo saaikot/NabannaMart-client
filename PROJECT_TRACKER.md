@@ -210,6 +210,6 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Added `scripts/provision-admin.js` and `npm run provision:admin`. It promotes an already registered account identified by the local `ADMIN_EMAIL` environment variable; no email or secret is committed.
 - Added an admin dashboard shortcut and `/dashboard/admin/operators` review page with a Verify action.
 - Server commits pushed: `39e6975`, `2eac690`, `2042f6b`, `804b934`.
-- Client commits pushed: admin dashboard link and review page will be recorded after these commits.
+- Client commits pushed: `2f64898` (admin dashboard shortcut), `9ad601f` (admin review styles), `4da4d23` (admin verification page), `4dd2456` (tracker update).
 - Local verification and an actual admin approval test remain pending.
 
