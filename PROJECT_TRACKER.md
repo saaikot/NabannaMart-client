@@ -128,3 +128,12 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Production deployment.
 
 **Important:** A task is marked Done only after its implementation and required verification have both passed. Assignment requirements and the original assignment PDF remain the source of truth.
+
+## 14. Latest verified status — 2026-12-22
+
+- The user pulled client commit `dcef7c6`; `npm install`, `npm run lint`, and `npm run build` completed successfully. The client runs at `http://localhost:3001`.
+- Registration and login have been exercised in the browser. The user confirmed that `GET http://localhost:5000/api/auth/get-session` returns a valid session and the expected Buyer profile from the `nabannamart` database.
+- A user-facing issue remains: after login, navigating to other work/pages prompts for login again. The backend session endpoint itself returns a valid session, so this is now a frontend session-state / navigation integration issue to diagnose and fix before adding protected workflows.
+- Current client history includes landing page commit `361e328`, auth integration commit `ed9bda5`, and tracker commit `dcef7c6`. The user has pulled these changes locally.
+- Assignment deadline shown in the user's course page: **23 December 2026**. Prioritize required end-to-end functionality and stable submission over optional polish. Keep each feature small, test it, update this tracker, then commit and push immediately.
+- Immediate next milestone: diagnose the client session redirect, fix and verify persistent login; then implement the required business collections and the highest-priority buyer/operator/admin workflows. Do not mark a phase Done until its stated checks pass.
