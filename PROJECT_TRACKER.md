@@ -145,3 +145,12 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Replaced the static homepage header with the shared session-aware header.
 - GitHub commits: `a481d1b` (session-aware header) and `acc004b` (homepage integration).
 - Local lint/build and browser verification are pending after the user pulls the latest client changes. Do not claim the UI fix is verified until those checks pass.
+
+## 16. Authenticated homepage actions — 2026-12-22
+
+- Found two further homepage issues in the current source: the hero/category/story links always targeted `/register`, and the bottom “Create your account” CTA was always rendered for signed-in users.
+- Added `src/components/layout/SessionActions.js`: `SessionLink` routes authenticated users to their account dashboard and guests to registration; `GuestOnly` hides guest-only calls to action while session state is loading or authenticated.
+- Updated hero, category and story actions to respect session state. Hid the bottom account-creation CTA from signed-in users.
+- Commits: `5dff9d7` (session-aware actions component), `a9e6ace` (homepage action and CTA fix).
+- These homepage changes are pushed; local lint/build and browser verification are still required after pull.
+- Note: marketplace browsing, crop details and ordering routes have not yet been implemented. Until those features are built, authenticated marketplace entry points intentionally lead to the account dashboard rather than a nonexistent registration page.
