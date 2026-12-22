@@ -71,6 +71,9 @@ export default function DashboardPage() {
           <div><span>Account type</span><strong>{roleLabel}</strong></div>
           {user.district && <div><span>District</span><strong>{user.district}</strong></div>}
           {user.farmName && <div><span>Farm / Group</span><strong>{user.farmName}</strong></div>}
+          {user.role === "admin" && (
+            <Link href="/dashboard/admin/operators" className="dashboard-action-link">Review Farmer Group applications ↗</Link>
+          )}
           {user.role === "operator" && (
             <>
               <div className="dashboard-notice">
