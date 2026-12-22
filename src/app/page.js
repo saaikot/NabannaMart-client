@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 import SiteHeader from "@/components/layout/SiteHeader";
-import { GuestOnly, SessionLink } from "@/components/layout/SessionActions";
+import { GuestOnly } from "@/components/layout/SessionActions";
 
 const categories = [
   { icon: "🌾", name: "Rice & Grains", bn: "চাল ও শস্য" },
@@ -62,9 +62,9 @@ export default function Home() {
             </p>
 
             <div className="hero-actions">
-              <SessionLink href="/register" className="primary-button">
+              <Link href="#categories" className="primary-button">
                 Explore the marketplace <span>↗</span>
-              </SessionLink>
+              </Link>
               <a href="#how-it-works" className="secondary-button">
                 Discover how it works <span>↓</span>
               </a>
@@ -122,8 +122,8 @@ export default function Home() {
 
           <div className="category-grid">
             {categories.map((category) => (
-              <SessionLink
-                href="/register"
+              <Link
+                href="#about"
                 className="category-card"
                 key={category.name}
               >
@@ -131,7 +131,7 @@ export default function Home() {
                 <strong>{category.name}</strong>
                 <small>{category.bn}</small>
                 <span className="category-arrow">↗</span>
-              </SessionLink>
+              </Link>
             ))}
           </div>
         </div>
@@ -167,9 +167,9 @@ export default function Home() {
               begins with trust, fair opportunities and access to the right
               market.
             </p>
-            <SessionLink href="/register" className="text-link">
+            <Link href="#how-it-works" className="text-link">
               Be part of the community <span>↗</span>
-            </SessionLink>
+            </Link>
           </div>
         </div>
       </section>
