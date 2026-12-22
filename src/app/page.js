@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import SiteHeader from "@/components/layout/SiteHeader";
 
 const categories = [
   { icon: "🌾", name: "Rice & Grains", bn: "চাল ও শস্য" },
@@ -38,33 +39,7 @@ export default function Home() {
         Connecting Bangladesh&apos;s farmers directly with buyers.
       </div>
 
-      <header className="site-header">
-        <div className="container nav-content">
-          <Link href="/" className="brand">
-            <span className="brand-mark">N</span>
-            <span>
-              Nabanna<span className="brand-highlight">Mart</span>
-              <small>FRESH FROM THE ROOTS</small>
-            </span>
-          </Link>
-
-          <nav className="desktop-nav">
-            <Link href="/">Home</Link>
-            <a href="#categories">Categories</a>
-            <a href="#how-it-works">How it works</a>
-            <a href="#about">About us</a>
-          </nav>
-
-          <div className="nav-actions">
-            <Link href="/login" className="login-link">
-              Log in
-            </Link>
-            <Link href="/register" className="primary-button nav-button">
-              Get started <span>↗</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="hero-section">
         <div className="container hero-grid">
