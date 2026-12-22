@@ -24,49 +24,80 @@ const icons = {
   organic: "🌱",
 };
 
+const formatPrice = (price) =>
+  new Intl.NumberFormat("en-BD", { style: "currency", currency: "BDT", maximumFractionDigits: 0 }).format(price);
+
 export default function MarketplacePage() {
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("newest");
+  const [page, setPage] = useState(1);
+  const [batches, setBatches] = useState([]);
+  const [pagination, setPagination] = useState({ page: 1, totalPages: 0, total: 0 });
   const [crops, setCrops] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const selected = params.get("category");
+    const selected = new URLSearchParams(window.location.search).get("category");
     if (categories.some((item) => item.id === selected)) setCategory(selected);
   }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    const loadCrops = async () => {
+    const loadMarketplace = async () => {
       setLoading(true);
       setError("");
       try {
-        const params = new URLSearchParams();
+        const params = new URLSearchParams({ page: String(page), sort });
         if (category !== "all") params.set("category", category);
         if (search.trim()) params.set("search", search.trim());
-        const response = await fetch(`${API_URL}/api/crops?${params.toString()}`, {
-          signal: controller.signal,
-          cache: "no-store",
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) throw new Error(result.message || "Could not load crops.");
-        setCrops(result.data || []);
+
+        const [batchResponse, cropResponse] = await Promise.all([
+          fetch(`${API_URL}/api/batches?${params.toString()}`, {
+            signal: controller.signal,
+            cache: "no-store",
+          }),
+          fetch(`${API_URL}/api/crops`, {
+            signal: controller.signal,
+            cache: "no-store",
+          }),
+        ]);
+
+        const [batchResult, cropResult] = await Promise.all([
+          batchResponse.json(),
+          cropResponse.json(),
+        ]);
+
+        if (!batchResponse.ok || !batchResult.success) {
+          throw new Error(batchResult.message || "Could not load marketplace listings.");
+        }
+        if (!cropResponse.ok || !cropResult.success) {
+          throw new Error(cropResult.message || "Could not load crop catalog.");
+        }
+
+        setBatches(batchResult.data || []);
+        setPagination(batchResult.pagination || { page: 1, totalPages: 0, total: 0 });
+        setCrops(cropResult.data || []);
       } catch (requestError) {
         if (requestError.name !== "AbortError") {
-          setError("Crop catalog is unavailable. Make sure the NabannaMart server is running and crop data has been seeded.");
+          setError("Marketplace is unavailable. Make sure the NabannaMart server is running.");
         }
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
     };
-    const timer = setTimeout(loadCrops, 250);
+
+    const timer = setTimeout(loadMarketplace, 250);
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [category, search]);
+  }, [category, search, sort, page]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [category, search, sort]);
 
   const selectedLabel = useMemo(
     () => categories.find((item) => item.id === category)?.label || "All crops",
@@ -80,10 +111,10 @@ export default function MarketplacePage() {
         <div className="container">
           <span className="section-kicker">NABANNAMART MARKETPLACE</span>
           <h1>Discover the harvest.</h1>
-          <p>Explore crop varieties from Bangladesh&apos;s agricultural communities.</p>
+          <p>Explore fresh harvests offered by verified agricultural communities.</p>
           <div className="marketplace-search">
             <span>⌕</span>
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search rice, vegetables, fruits..." aria-label="Search crops" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search crops, batches or districts..." aria-label="Search marketplace" />
           </div>
         </div>
       </section>
@@ -94,51 +125,96 @@ export default function MarketplacePage() {
             <span className="section-kicker">BROWSE BY CATEGORY</span>
             <h2>{selectedLabel}</h2>
           </div>
-          <span className="marketplace-count">{loading ? "Loading..." : `${crops.length} crop types`}</span>
+          <span className="marketplace-count">
+            {loading ? "Loading..." : batches.length ? `${pagination.total} available batches` : `${crops.length} crop types`}
+          </span>
         </div>
 
-        <div className="marketplace-filters" aria-label="Crop categories">
-          {categories.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              className={category === item.id ? "market-filter active" : "market-filter"}
-              onClick={() => setCategory(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="marketplace-toolbar">
+          <div className="marketplace-filters" aria-label="Crop categories">
+            {categories.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                className={category === item.id ? "market-filter active" : "market-filter"}
+                onClick={() => setCategory(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <label className="marketplace-sort">
+            Sort by
+            <select value={sort} onChange={(event) => setSort(event.target.value)}>
+              <option value="newest">Recently added</option>
+              <option value="price_asc">Price: low to high</option>
+              <option value="price_desc">Price: high to low</option>
+              <option value="harvest_soonest">Harvest date</option>
+            </select>
+          </label>
         </div>
 
         {error && <div className="marketplace-message error">{error}</div>}
         {loading ? (
-          <div className="marketplace-message">Loading crop catalog...</div>
-        ) : !error && crops.length === 0 ? (
-          <div className="marketplace-empty">
-            <span>🌱</span>
-            <h3>No crops found</h3>
-            <p>Try another category or search term.</p>
-          </div>
-        ) : (
-          <div className="crop-grid">
-            {crops.map((crop) => (
-              <article className="crop-card" key={crop._id || crop.slug}>
-                <div className={`crop-art crop-art-${crop.category}`}>
-                  <span>{icons[crop.category] || "🌱"}</span>
-                  <small>{categories.find((item) => item.id === crop.category)?.label}</small>
-                </div>
-                <div className="crop-card-body">
-                  <span className="crop-origin">NABANNAMART CROP CATALOG</span>
-                  <h3>{crop.name}</h3>
-                  <p>{crop.description}</p>
-                  <div className="crop-card-bottom">
-                    <span>Unit: {crop.unit}</span>
-                    <span>Details coming soon</span>
+          <div className="marketplace-message">Loading marketplace...</div>
+        ) : error ? null : batches.length > 0 ? (
+          <>
+            <div className="crop-grid">
+              {batches.map((batch) => (
+                <article className="crop-card batch-card" key={batch._id}>
+                  <div className={`crop-art crop-art-${batch.cropCategory}`}>
+                    <span>{icons[batch.cropCategory] || "🌱"}</span>
+                    <small>{batch.isOrganic ? "ORGANIC" : batch.cropName}</small>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <div className="crop-card-body">
+                    <span className="crop-origin">{batch.district} · {batch.operatorName}</span>
+                    <h3>{batch.title}</h3>
+                    <p>{batch.description}</p>
+                    <div className="batch-price">{formatPrice(batch.price)} <small>/ {batch.unit}</small></div>
+                    <div className="crop-card-bottom">
+                      <span>{batch.availableQuantity} {batch.unit} available</span>
+                      <span>Harvest: {new Date(batch.harvestDate).toLocaleDateString("en-GB")}</span>
+                    </div>
+                    <Link className="batch-details-link" href={`/marketplace/${batch._id}`}>View batch details ↗</Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+            {pagination.totalPages > 1 && (
+              <div className="marketplace-pagination">
+                <button type="button" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>Previous</button>
+                <span>Page {page} of {pagination.totalPages}</span>
+                <button type="button" disabled={page >= pagination.totalPages} onClick={() => setPage((current) => current + 1)}>Next</button>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="marketplace-empty">
+              <span>🌱</span>
+              <h3>No harvest batches yet</h3>
+              <p>Browse the crop catalog while farmer groups prepare their first listings.</p>
+            </div>
+            <div className="crop-grid">
+              {crops
+                .filter((crop) => category === "all" || crop.category === category)
+                .filter((crop) => !search.trim() || `${crop.name} ${crop.description}`.toLowerCase().includes(search.toLowerCase()))
+                .map((crop) => (
+                  <article className="crop-card" key={crop._id || crop.slug}>
+                    <div className={`crop-art crop-art-${crop.category}`}>
+                      <span>{icons[crop.category] || "🌱"}</span>
+                      <small>{categories.find((item) => item.id === crop.category)?.label}</small>
+                    </div>
+                    <div className="crop-card-body">
+                      <span className="crop-origin">NABANNAMART CROP CATALOG</span>
+                      <h3>{crop.name}</h3>
+                      <p>{crop.description}</p>
+                      <div className="crop-card-bottom"><span>Unit: {crop.unit}</span><span>Batch listing coming soon</span></div>
+                    </div>
+                  </article>
+                ))}
+            </div>
+          </>
         )}
         <div className="marketplace-back"><Link href="/">← Back to homepage</Link></div>
       </section>
