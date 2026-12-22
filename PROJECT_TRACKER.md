@@ -201,3 +201,15 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 3. Run client `npm run lint` and `npm run build`.
 4. Register a Farmer Group test account, provision it as verified using the admin workflow once that workflow is implemented, then create a batch and confirm it appears in Marketplace and its detail page.
 5. Do not count the batch creation workflow as end-to-end verified until the above checks pass.
+
+
+## 22. Admin Farmer Group verification — 2026-12-22
+
+- Added admin-only `GET /api/admin/operators` to list unverified Farmer Group accounts from Better Auth's `user` collection.
+- Added admin-only `PATCH /api/admin/operators/:id/verify` to set `isVerified: true` after validating the operator ID and current role.
+- Added `scripts/provision-admin.js` and `npm run provision:admin`. It promotes an already registered account identified by the local `ADMIN_EMAIL` environment variable; no email or secret is committed.
+- Added an admin dashboard shortcut and `/dashboard/admin/operators` review page with a Verify action.
+- Server commits pushed: `39e6975`, `2eac690`, `2042f6b`, `804b934`.
+- Client commits pushed: admin dashboard link and review page will be recorded after these commits.
+- Local verification and an actual admin approval test remain pending.
+
