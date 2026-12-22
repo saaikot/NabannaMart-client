@@ -72,11 +72,16 @@ export default function DashboardPage() {
           {user.district && <div><span>District</span><strong>{user.district}</strong></div>}
           {user.farmName && <div><span>Farm / Group</span><strong>{user.farmName}</strong></div>}
           {user.role === "operator" && (
-            <div className="dashboard-notice">
-              {user.isVerified
-                ? "Your Farmer Group account is verified."
-                : "Your account is waiting for admin verification. You can create batches after you are verified."}
-            </div>
+            <>
+              <div className="dashboard-notice">
+                {user.isVerified
+                  ? "Your Farmer Group account is verified."
+                  : "Your account is waiting for admin verification. You can create batches after you are verified."}
+              </div>
+              {user.isVerified && (
+                <Link href="/dashboard/batches/new" className="dashboard-action-link">Create a harvest batch ↗</Link>
+              )}
+            </>
           )}
         </div>
 
