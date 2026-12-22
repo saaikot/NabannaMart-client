@@ -162,3 +162,12 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Guest-only account creation CTA remains hidden while a user is signed in.
 - Commit: `d78cfcb` (`fix: keep homepage navigation on intended sections`).
 - Local lint/build and browser checks remain pending after pull. Marketplace routes are still planned work and will be implemented as actual pages rather than redirecting unrelated clicks to the welcome/dashboard page.
+
+## 18. Crop catalog and marketplace — 2026-12-22
+
+- Added the MongoDB Crop model with six validated categories and a public, searchable `GET /api/crops` endpoint.
+- Added an idempotent seed script containing eight starter crop catalog records across grains, vegetables, fruits, pulses, spices and organic produce. Run it once from the server directory using `npm run seed:crops` after pulling server changes.
+- Added the client `/marketplace` page with category filters, text search, responsive crop cards, loading/error/empty states, and live API data.
+- Homepage category cards now open their matching marketplace category. The hero Explore button and main navigation Marketplace link open the catalog.
+- Commits pushed to server: `db8db8a`, `576fc80`, `29442ac`, `a5f4cd3`, `34d74b7`. Commits pushed to client: `5edbcaf`, `bb28adb`, `43a0881`, `8634de0`.
+- Pending local verification: pull both repositories, run the crop seed script, verify `GET /api/crops`, then run client lint/build and test category filtering/search. This milestone is implemented but is not marked verified until those checks pass.
