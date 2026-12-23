@@ -297,3 +297,13 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Server commit: `c76dde9` (admin analytics endpoint).
 - Client commits: `e52b97d` (analytics page), `9d09ba9` (dashboard navigation), `29b9a29` (responsive analytics styles).
 - Local syntax, lint/build, and Admin-token API verification are pending. Do not mark analytics as verified until tested against the connected MongoDB database.
+
+## 32. Seed tooling and project documentation — 2026-12-24
+
+- Added a repeatable server seed script for twelve sample marketplace batches with available, sold-out and expired states. It selects two verified Farmer Group accounts from Better Auth's `user` collection and alternates listings between them.
+- Added `npm run seed:marketplace`. It requires the eight-crop catalog seed and at least two verified operator accounts; it does not create fake paid orders or bypass payment validation.
+- Replaced the starter client README with NabannaMart setup, route, role and deployment notes.
+- Added a server README covering environment variables, setup, seed sequence, API routes, payment validation and AI key protection.
+- Server commits: `364b8c8` (marketplace seed script), `f890977` (seed command), `6614761` (server README).
+- Client commit: `f382be1` (client README).
+- Seeding and documentation are implemented but require local execution/review. The second verified Farmer Group account and sandbox-paid test orders are still required for assignment demonstration data.
