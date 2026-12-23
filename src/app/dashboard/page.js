@@ -33,7 +33,7 @@ export default function DashboardPage() {
   const verified = role !== "operator" || Boolean(user.isVerified);
   const actions = role === "admin"
     ? [
-        { number: "01", eyebrow: "ACCOUNT REVIEW", title: "Farmer Group applications", description: "Review new operator registrations and verify eligible groups.", href: "/dashboard/admin/operators", label: "Review applications" },
+        { number: "01", eyebrow: "PLATFORM ANALYTICS", title: "Platform overview", description: "Monitor users, inventory, orders, payment totals and recent marketplace activity.", href: "/dashboard/admin", label: "View analytics" },\n        { number: "02", eyebrow: "ACCOUNT REVIEW", title: "Farmer Group applications", description: "Review new operator registrations and verify eligible groups.", href: "/dashboard/admin/operators", label: "Review applications" },
       ]
     : role === "operator"
       ? [
@@ -62,7 +62,7 @@ export default function DashboardPage() {
             <Link href="/dashboard/orders/operator"><span className="side-nav-icon">▧</span> Orders</Link>
           </>}
           {role === "user" && <Link href="/dashboard/orders"><span className="side-nav-icon">▧</span> My orders</Link>}
-          {role === "admin" && <Link href="/dashboard/admin/operators"><span className="side-nav-icon">✓</span> Verification</Link>}
+          {role === "admin" && <><Link href="/dashboard/admin"><span className="side-nav-icon">▥</span> Analytics</Link><Link href="/dashboard/admin/operators"><span className="side-nav-icon">✓</span> Verification</Link></>}
           <Link href="/marketplace"><span className="side-nav-icon">⌕</span> Marketplace</Link>\n          <Link href="/assistant"><span className="side-nav-icon">✳</span> Nabanna AI</Link>
         </nav>
         <div className="dashboard-sidebar-bottom">
