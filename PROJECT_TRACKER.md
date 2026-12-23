@@ -313,3 +313,11 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Removed the unique constraint from the Payment-to-Order reference while keeping the transaction ID unique. This allows a Buyer to retry a failed or cancelled payment without losing the previous transaction record.
 - Server commit: `b687f91`.
 - Sandbox retry and duplicate-callback tests remain pending.
+
+## 34. SSLCommerz callback and duplicate-payment hardening — 2026-12-24
+
+- Failed and cancelled gateway callbacks now update only their own Payment attempt; they no longer change the Order payment state. This prevents an unauthenticated callback from downgrading an order's payment status.
+- Successful validation can transition an order from `unpaid` or legacy `failed` to `paid`.
+- A second distinct successful transaction for an order that is already paid is held for manual review instead of being recorded as another paid payment.
+- Server commits: `a7fdd4e` (callback state isolation), `9efe37d` (duplicate successful payment guard).
+- Pull the server repository and run syntax checks. Sandbox success, failure, cancel, retry, duplicate callback and IPN tests remain mandatory before claiming payment integration is verified.
