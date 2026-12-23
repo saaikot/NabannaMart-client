@@ -968,3 +968,7 @@ a {
 .admin-operator-card button{flex-shrink:0;padding:11px 16px;border:0;border-radius:9px;background:#17643c;color:#fff;font-weight:700}
 .admin-operator-card button:disabled{opacity:.55;cursor:wait}
 @media(max-width:650px){.admin-operator-card{align-items:stretch;flex-direction:column}}
+
+
+/* Buyer order and checkout styles */
+.batch-order-total{display:flex;align-items:center;justify-content:space-between;margin:20px 0;padding:17px 0;border-top:1px solid #e7e9df;color:#647267;font-size:13px}.batch-order-total strong{color:#17643c;font-size:23px}.buyer-orders-list{display:grid;gap:15px;margin-top:28px}.buyer-order-card{padding:22px;border:1px solid #e2e9e1;border-radius:14px;background:#fff}.buyer-order-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.buyer-order-heading h2{margin:8px 0;font:400 23px Georgia,serif;color:#20372a}.buyer-order-card p{color:#6b786e;font-size:12px}.buyer-order-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:17px;padding-top:14px;border-top:1px solid #edf0e7;color:#687568;font-size:12px}.buyer-order-meta strong{color:#17643c;font-size:16px}.order-status{padding:6px 10px;border-radius:20px;background:#f5f0df;color:#80632e;font-size:10px;font-weight:800;text-transform:uppercase}.order-status-paid{background:#eaf6ed;color:#17643c}.order-status-failed{background:#fff0ee;color:#a12d2d}
