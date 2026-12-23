@@ -40,7 +40,10 @@ export default function MarketplacePage() {
 
   useEffect(() => {
     const selected = new URLSearchParams(window.location.search).get("category");
-    if (categories.some((item) => item.id === selected)) setCategory(selected);
+    if (categories.some((item) => item.id === selected)) {
+      const timer = setTimeout(() => setCategory(selected), 0);
+      return () => clearTimeout(timer);
+    }
   }, []);
 
   useEffect(() => {
@@ -95,10 +98,6 @@ export default function MarketplacePage() {
     };
   }, [category, search, sort, page]);
 
-  useEffect(() => {
-    setPage(1);
-  }, [category, search, sort]);
-
   const selectedLabel = useMemo(
     () => categories.find((item) => item.id === category)?.label || "All crops",
     [category]
@@ -114,7 +113,7 @@ export default function MarketplacePage() {
           <p>Explore fresh harvests offered by verified agricultural communities.</p>
           <div className="marketplace-search">
             <span>⌕</span>
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search crops, batches or districts..." aria-label="Search marketplace" />
+            <input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Search crops, batches or districts..." aria-label="Search marketplace" />
           </div>
         </div>
       </section>
@@ -137,7 +136,7 @@ export default function MarketplacePage() {
                 type="button"
                 key={item.id}
                 className={category === item.id ? "market-filter active" : "market-filter"}
-                onClick={() => setCategory(item.id)}
+                onClick={() => { setCategory(item.id); setPage(1); }}
               >
                 {item.label}
               </button>
@@ -145,7 +144,7 @@ export default function MarketplacePage() {
           </div>
           <label className="marketplace-sort">
             Sort by
-            <select value={sort} onChange={(event) => setSort(event.target.value)}>
+            <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); }}>
               <option value="newest">Recently added</option>
               <option value="price_asc">Price: low to high</option>
               <option value="price_desc">Price: high to low</option>
