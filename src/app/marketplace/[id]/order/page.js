@@ -39,7 +39,7 @@ export default function PlaceOrderPage() {
     return () => controller.abort();
   }, [params.id]);
 
-  const batchIsOrderable = Boolean(batch && batch.status === "available" && Number(batch.availableQuantity) > 0 && new Date(batch.harvestDate).getTime() >= Date.now());
+  const batchIsOrderable = Boolean(batch && batch.status === "available" && Number(batch.availableQuantity) > 0);
 
   const total = useMemo(() => {
     const count = Number(quantity);
