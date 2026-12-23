@@ -329,3 +329,9 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Client verification passed: `npm run lint` completed with no ESLint errors; `npm run build` completed successfully and generated all 16 application routes, including the assistant, Admin analytics, operator batch/order workspace, marketplace, checkout and auth routes.
 - Server verification passed: `node --check` completed successfully for `src/app.js`, `src/routes/payment.routes.js`, `src/routes/ai.routes.js`, `src/routes/admin.routes.js` and `scripts/seed-marketplace.js`.
 - These checks confirm static build and JavaScript syntax only. Live API, Gemini, Admin analytics, marketplace seeding, buyer orders and SSLCommerz sandbox callbacks still require runtime testing. The marketplace seed requires at least two verified Farmer Group accounts.
+
+
+## 36. Local API smoke tests — 2026-12-24
+
+- User ran the local API smoke tests successfully: `GET /api/health` returned `success: true`; `GET /api/crops` returned `success: true` with 8 catalog items; `GET /api/batches` returned `success: true` with a data payload.
+- This verifies basic server reachability, crop catalog retrieval and batch-list endpoint response against the local MongoDB connection. The exact batch count and individual listing details have not yet been inspected; authentication-protected routes and complete buyer/operator/admin workflows remain to be tested.
