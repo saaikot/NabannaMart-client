@@ -20,6 +20,8 @@ export default function PlaceOrderPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(null);
+  const [paymentStarting, setPaymentStarting] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
 
   useEffect(() => {
     if (!isPending && !session) router.replace("/login");
@@ -68,6 +70,27 @@ export default function PlaceOrderPage() {
     }
   };
 
+  const startPayment = async () => {
+    if (!success?._id) return;
+    setPaymentError("");
+    setPaymentStarting(true);
+    try {
+      const tokenResult = await authClient.token();
+      if (tokenResult.error || !tokenResult.data?.token) throw new Error("Could not authenticate payment.");
+      const response = await fetch(`${API_URL}/api/payments/initiate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenResult.data.token}` },
+        body: JSON.stringify({ orderId: success._id }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.data?.paymentUrl) throw new Error(result.message || "Unable to start payment.");
+      window.location.assign(result.data.paymentUrl);
+    } catch (requestError) {
+      setPaymentError(requestError.message || "Unable to start payment.");
+      setPaymentStarting(false);
+    }
+  };
+
   if (isPending || !session) return <main className="dashboard-loading">Checking your account...</main>;
 
   return (
@@ -83,7 +106,9 @@ export default function PlaceOrderPage() {
             <h1>Your order has been placed.</h1>
             <p className="batch-detail-description">Order number: <strong>{success.orderNumber}</strong></p>
             <div className="batch-detail-price">{formatPrice(success.totalAmount)}</div>
-            <p className="batch-detail-note">Payment is currently recorded as unpaid. Online payment will be enabled in the next milestone.</p>
+            <p className="batch-detail-note">Your order is saved. Continue to the secure payment page to complete checkout.</p>
+            {paymentError && <p className="auth-error">{paymentError}</p>}
+            <button type="button" className="checkout-submit" onClick={startPayment} disabled={paymentStarting}>{paymentStarting ? "Connecting to SSLCommerz..." : "Pay securely with SSLCommerz"}<span>→</span></button>
             <Link href="/dashboard/orders" className="dashboard-action-link">View my orders</Link>
           </article>
         ) : batch && (
