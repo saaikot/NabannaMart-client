@@ -288,3 +288,12 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Adjusted the SSLCommerz validation handler to accept both `VALID` and `VALIDATED` statuses while still matching the saved transaction ID, validation ID, order reference, BDT currency and exact amount.
 - Shortened generated transaction IDs to stay within the gateway's documented 30-character limit.
 - This is a code hardening change; sandbox callback and IPN tests remain pending.
+
+## 31. Admin platform analytics — 2026-12-24
+
+- Added admin-only `GET /api/admin/overview` with MongoDB-backed totals for users, Farmer Groups, pending verifications, active crops, batches, orders, paid orders and paid revenue.
+- Added batch and order status aggregations plus a short recent-orders feed. Revenue includes only orders whose payment status is `paid`.
+- Added the responsive `/dashboard/admin` analytics page with metric cards, status bars and recent order activity. Added navigation from the main Admin workspace.
+- Server commit: `c76dde9` (admin analytics endpoint).
+- Client commits: `e52b97d` (analytics page), `9d09ba9` (dashboard navigation), `29b9a29` (responsive analytics styles).
+- Local syntax, lint/build, and Admin-token API verification are pending. Do not mark analytics as verified until tested against the connected MongoDB database.
