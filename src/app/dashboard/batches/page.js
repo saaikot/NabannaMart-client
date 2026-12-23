@@ -1,0 +1,41 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { API_URL, authClient } from "@/lib/auth-client";
+
+const money = (value) => new Intl.NumberFormat("en-BD", { style: "currency", currency: "BDT", maximumFractionDigits: 0 }).format(value);
+
+export default function OperatorBatchesPage() {
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!isPending && !session) router.replace("/login");
+    if (!isPending && session && session.user.role !== "operator") router.replace("/dashboard");
+  }, [isPending, session, router]);
+
+  useEffect(() => {
+    if (!session || session.user.role !== "operator") return;
+    let active = true;
+    (async () => {
+      try {
+        const token = await authClient.token();
+        if (token.error || !token.data?.token) throw new Error("Authentication required.");
+        const response = await fetch(`${API_URL}/api/batches/mine`, { headers: { Authorization: `Bearer ${token.data.token}` }, cache: "no-store" });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to load batches.");
+        if (active) setItems(result.data || []);
+      } catch (e) { if (active) setError(e.message); }
+      finally { if (active) setLoading(false); }
+    })();
+    return () => { active = false; };
+  }, [session]);
+
+  if (isPending || !session) return <main className="dashboard-loading">Loading workspace...</main>;
+  return <main className="dashboard-page"><header className="dashboard-header"><Link href="/" className="auth-brand"><span className="brand-mark">N</span><span>Nabanna<span className="brand-highlight">Mart</span></span></Link><Link href="/dashboard" className="dashboard-logout">My account</Link></header><section className="dashboard-content"><span className="section-kicker">FARMER GROUP WORKSPACE</span><h1>My harvest batches</h1><p className="dashboard-intro">Review and update the produce listings published by your group.</p><div className="operator-workspace-actions"><Link href="/dashboard/batches/new">Create new batch</Link></div>{error && <p className="auth-error">{error}</p>}{loading ? <p>Loading batches...</p> : items.length === 0 ? <div className="marketplace-empty"><h3>No batches yet</h3><p>Your published harvest batches will appear here.</p></div> : <div className="operator-workspace-list">{items.map((batch) => <article className="operator-workspace-card" key={batch._id}><span className="crop-origin">{batch.status.replace("_"," ").toUpperCase()}</span><h2>{batch.title}</h2><p>{batch.cropName} · {batch.district} · {batch.availableQuantity} / {batch.quantity} {batch.unit} available</p><strong>{money(batch.price)} / {batch.unit}</strong><div className="operator-workspace-actions"><Link href={`/dashboard/batches/${batch._id}/edit`}>Edit batch</Link><Link href={`/marketplace/${batch._id}`}>View listing</Link></div></article>)}</div>}</section></main>;
+}
