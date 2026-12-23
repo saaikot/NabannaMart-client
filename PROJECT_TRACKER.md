@@ -213,3 +213,14 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Client commits pushed: `2f64898` (admin dashboard shortcut), `9ad601f` (admin review styles), `4da4d23` (admin verification page), `4dd2456` (tracker update).
 - Local verification and an actual admin approval test remain pending.
 
+
+
+## 23. Buyer order workflow — 2026-12-23
+
+- Added the Order model with buyer, batch, operator, delivery, quantity, price snapshot, order status and payment status fields.
+- Added Buyer-only POST /api/orders and GET /api/orders/my endpoints. Order placement validates delivery details and reserves inventory with a conditional atomic stock decrement; insufficient stock returns HTTP 409. If order persistence fails after stock reservation, the reserved quantity is restored.
+- Mounted the order API at /api/orders.
+- Added a Buyer checkout page at /marketplace/[id]/order with quantity, contact phone, delivery address, total calculation and order confirmation. Batch details now link to checkout.
+- Orders are explicitly unpaid; SSLCommerz checkout and payment callbacks are not yet implemented.
+- Server commits: 9b32ceb, 732a9d2, 6b403b2. Client implementation and tracker commits follow.
+- Local pull, lint/build, order creation, insufficient-stock and order-history tests are pending. Do not mark the workflow verified until tested locally.
