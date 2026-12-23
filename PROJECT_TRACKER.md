@@ -250,3 +250,14 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Added Farmer Group dashboard shortcuts, a My Batches page with edit links, an edit form, and an Orders for My Batches page with status controls. Payment status remains separate and is read-only until SSLCommerz is integrated.
 - Server commits: dd63272 (batch listing/edit), 63ee1e9 (operator order management), 07d7a7d (authorization import fix). Client commits: c2bec83 (dashboard shortcuts), 5370004 (workspace styles), bcd6f28 (My Batches), 37842e0 (Operator Orders), fa2914f (Edit Batch).
 - Local syntax checks, client lint/build, and browser/API tests are pending. Do not mark verified until user runs the checks and tests ownership, editing, and order status transitions.
+
+
+
+## 27. Account profile and dashboard UI refresh — 2026-12-24
+
+- Reworked the authenticated `/dashboard` page into a responsive workspace with a dark-green navigation rail, refined top bar, welcome panel, role-aware quick actions, operator verification status, and a dedicated profile overview section.
+- Profile overview now presents account identity, role, phone, district and Farmer Group name where available. Missing optional fields are clearly labeled instead of showing empty space.
+- Removed the developer-only JWT connection test from the customer-facing dashboard.
+- Preserved the existing green, cream and muted-gold palette; the update focuses on hierarchy, spacing, typography, card treatment and responsive navigation.
+- Client commits: `c1064c4` (dashboard/profile redesign), `012b39d` (initials parsing adjustment), `bb219b7` (correct initials parsing).
+- Local verification is pending: pull latest client main, run lint/build, and inspect the Buyer, Farmer Group (verified and pending), and Admin dashboard states at desktop and mobile widths. No visual or build test is claimed until run locally.
