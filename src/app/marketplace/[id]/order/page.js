@@ -39,6 +39,8 @@ export default function PlaceOrderPage() {
     return () => controller.abort();
   }, [params.id]);
 
+  const batchIsOrderable = Boolean(batch && batch.status === "available" && Number(batch.availableQuantity) > 0 && new Date(batch.harvestDate).getTime() >= Date.now());
+
   const total = useMemo(() => {
     const count = Number(quantity);
     return batch && Number.isInteger(count) && count > 0 ? batch.price * count : 0;
@@ -85,30 +87,46 @@ export default function PlaceOrderPage() {
             <Link href="/dashboard/orders" className="dashboard-action-link">View my orders</Link>
           </article>
         ) : batch && (
-          <article className="batch-detail-card">
-            <span className="section-kicker">BUYER CHECKOUT</span>
-            <h1>Place your order</h1>
-            <p className="batch-detail-description">{batch.title} · {batch.district} · {batch.availableQuantity} {batch.unit} available</p>
-            <div className="batch-detail-price">{formatPrice(batch.price)} <small>/ {batch.unit}</small></div>
-            <form className="batch-form" onSubmit={placeOrder}>
-              <div className="batch-form-grid">
-                <label>Quantity ({batch.unit})
-                  <input type="number" min="1" max={batch.availableQuantity} step="1" required value={quantity} onChange={(event) => setQuantity(event.target.value)} />
-                </label>
-                <label>Contact phone
-                  <input type="tel" minLength="7" maxLength="24" required value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Your phone number" />
-                </label>
-              </div>
-              <label>Delivery address
-                <textarea required minLength="10" maxLength="500" rows="3" value={deliveryAddress} onChange={(event) => setDeliveryAddress(event.target.value)} placeholder="House, road, area, district" />
-              </label>
-              <div className="batch-order-total"><span>Order total</span><strong>{formatPrice(total)}</strong></div>
-              {error && <p className="auth-error">{error}</p>}
-              <button className="auth-submit" type="submit" disabled={submitting || !Number.isInteger(Number(quantity)) || Number(quantity) < 1 || Number(quantity) > batch.availableQuantity}>
-                {submitting ? "Placing order..." : "Confirm order"}
-              </button>
-              <p className="batch-detail-note">This creates an unpaid order. Do not make a separate payment until online checkout is enabled.</p>
-            </form>
+          <article className="checkout-shell">
+            <div className="checkout-heading">
+              <span className="section-kicker">SECURE BUYER CHECKOUT</span>
+              <h1>Complete your order</h1>
+              <p>Review your harvest selection and enter the delivery details below.</p>
+            </div>
+            <div className="checkout-layout">
+              <form className="checkout-form" onSubmit={placeOrder}>
+                <div className="checkout-section-title"><span>01</span><div><h2>Delivery information</h2><p>Where should the farmer deliver your order?</p></div></div>
+                <div className="checkout-fields">
+                  <label className="checkout-field">Quantity <span>({batch.unit})</span>
+                    <input type="number" min="1" max={batch.availableQuantity} step="1" required value={quantity} onChange={(event) => setQuantity(event.target.value)} disabled={!batchIsOrderable} />
+                    <small>Available: {batch.availableQuantity} {batch.unit}</small>
+                  </label>
+                  <label className="checkout-field">Contact phone
+                    <input type="tel" minLength="7" maxLength="24" required value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="01XXXXXXXXX" disabled={!batchIsOrderable} />
+                  </label>
+                  <label className="checkout-field checkout-field-full">Delivery address
+                    <textarea required minLength="10" maxLength="500" rows="4" value={deliveryAddress} onChange={(event) => setDeliveryAddress(event.target.value)} placeholder="House, road, area and district" disabled={!batchIsOrderable} />
+                  </label>
+                </div>
+                {error && <p className="auth-error">{error}</p>}
+                {!batchIsOrderable && <div className="checkout-unavailable">This batch is no longer available for ordering. It may be sold out or its harvest date may have passed. Please return to the marketplace and choose another batch.</div>}
+                <button className="checkout-submit" type="submit" disabled={!batchIsOrderable || submitting || !Number.isInteger(Number(quantity)) || Number(quantity) < 1 || Number(quantity) > batch.availableQuantity}>
+                  {submitting ? "Placing order..." : "Confirm order"}
+                  <span>→</span>
+                </button>
+                <p className="checkout-disclaimer">Your order will be recorded as unpaid. Online payment will be available in a later update.</p>
+              </form>
+              <aside className="checkout-summary">
+                <span className="checkout-summary-label">ORDER SUMMARY</span>
+                <h2>{batch.title}</h2>
+                <p>{batch.cropName} · {batch.district}</p>
+                <div className="checkout-summary-price">{formatPrice(batch.price)} <small>/ {batch.unit}</small></div>
+                <div className="checkout-summary-row"><span>Quantity</span><strong>{Number(quantity) > 0 ? quantity : "—"} {batch.unit}</strong></div>
+                <div className="checkout-summary-row"><span>Price per {batch.unit}</span><strong>{formatPrice(batch.price)}</strong></div>
+                <div className="checkout-summary-total"><span>Total</span><strong>{formatPrice(total)}</strong></div>
+                <div className="checkout-stock"><span className={batchIsOrderable ? "checkout-stock-dot" : "checkout-stock-dot is-offline"} />{batchIsOrderable ? `${batch.availableQuantity} ${batch.unit} currently available` : "Currently unavailable"}</div>
+              </aside>
+            </div>
           </article>
         )}
       </section>
