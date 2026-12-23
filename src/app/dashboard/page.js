@@ -63,7 +63,7 @@ export default function DashboardPage() {
           </>}
           {role === "user" && <Link href="/dashboard/orders"><span className="side-nav-icon">▧</span> My orders</Link>}
           {role === "admin" && <Link href="/dashboard/admin/operators"><span className="side-nav-icon">✓</span> Verification</Link>}
-          <Link href="/marketplace"><span className="side-nav-icon">⌕</span> Marketplace</Link>
+          <Link href="/marketplace"><span className="side-nav-icon">⌕</span> Marketplace</Link>\n          <Link href="/assistant"><span className="side-nav-icon">✳</span> Nabanna AI</Link>
         </nav>
         <div className="dashboard-sidebar-bottom">
           <div className="sidebar-help-mark">N</div>
