@@ -224,3 +224,5 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Orders are explicitly unpaid; SSLCommerz checkout and payment callbacks are not yet implemented.
 - Server commits: 9b32ceb, 732a9d2, 6b403b2. Client implementation and tracker commits follow.
 - Local pull, lint/build, order creation, insufficient-stock and order-history tests are pending. Do not mark the workflow verified until tested locally.
+
+- Client commits pushed for the buyer order milestone: `1debdf8` (checkout page), `6286678` (batch details checkout link), `3d82f4d` (tracker update), `120d033` (buyer order history page), and `c336832` (checkout/order history styles).
