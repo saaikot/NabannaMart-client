@@ -335,3 +335,13 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 
 - User ran the local API smoke tests successfully: `GET /api/health` returned `success: true`; `GET /api/crops` returned `success: true` with 8 catalog items; `GET /api/batches` returned `success: true` with a data payload.
 - This verifies basic server reachability, crop catalog retrieval and batch-list endpoint response against the local MongoDB connection. The exact batch count and individual listing details have not yet been inspected; authentication-protected routes and complete buyer/operator/admin workflows remain to be tested.
+
+
+## 37. Marketplace seed prerequisite check — 2026-12-24
+
+- User reran server syntax checks for `src/routes/payment.routes.js`, `src/app.js` and `scripts/seed-marketplace.js`; all completed without syntax errors.
+- Live API checks passed: `GET /api/health` returned success, `GET /api/crops` returned 8 crops, and `GET /api/batches` returned success.
+- Marketplace availability inspection found 1 public available batch (title: Shagor Kola; district: Dhaka). The listing showed available quantity 0, so the marketplace currently lacks sufficient usable demo inventory.
+- `npm run seed:marketplace` stopped safely before seeding because fewer than two verified Farmer Group accounts exist. The script's prerequisite is intentional; register a second Farmer Group account and verify it through the Admin review page, then rerun the seed.
+- No seed data was inserted by this failed run. Do not bypass the verification prerequisite or fabricate paid orders.
+- Next: create and Admin-verify the second Farmer Group account; rerun marketplace seed; confirm available batch count; then test Buyer order placement and Admin analytics.
