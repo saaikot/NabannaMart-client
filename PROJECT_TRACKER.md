@@ -321,3 +321,11 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - A second distinct successful transaction for an order that is already paid is held for manual review instead of being recorded as another paid payment.
 - Server commits: `a7fdd4e` (callback state isolation), `9efe37d` (duplicate successful payment guard).
 - Pull the server repository and run syntax checks. Sandbox success, failure, cancel, retry, duplicate callback and IPN tests remain mandatory before claiming payment integration is verified.
+
+
+## 35. Local build and syntax verification — 2026-12-24
+
+- User pulled the latest client and server main branches.
+- Client verification passed: `npm run lint` completed with no ESLint errors; `npm run build` completed successfully and generated all 16 application routes, including the assistant, Admin analytics, operator batch/order workspace, marketplace, checkout and auth routes.
+- Server verification passed: `node --check` completed successfully for `src/app.js`, `src/routes/payment.routes.js`, `src/routes/ai.routes.js`, `src/routes/admin.routes.js` and `scripts/seed-marketplace.js`.
+- These checks confirm static build and JavaScript syntax only. Live API, Gemini, Admin analytics, marketplace seeding, buyer orders and SSLCommerz sandbox callbacks still require runtime testing. The marketplace seed requires at least two verified Farmer Group accounts.
