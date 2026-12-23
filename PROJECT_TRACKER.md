@@ -235,3 +235,10 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Replaced homepage anchor elements in the site navigation with Next.js Link components.
 - Commits: `73c326a`, `418f1fa`, `dc3d511`.
 - Run `npm run lint` and `npm run build` locally after pulling; verify results before proceeding.
+
+
+## 25. Buyer checkout redesign and batch availability fix
+- Redesigned buyer checkout into a responsive delivery form and order-summary layout with clearer spacing, live total, stock status, and disabled controls for unavailable batches.
+- Marketplace batch queries now exclude batches whose harvest date has passed.
+- Order API now returns a more specific conflict message for expired, sold-out, or insufficient-stock batches.
+- Local lint/build and end-to-end order test are pending after pulling these changes.
