@@ -50,7 +50,7 @@ export default function BatchDetailsPage() {
               <div><span>District</span><strong>{batch.district}</strong></div>
               <div><span>Production</span><strong>{batch.isOrganic ? "Organic" : "Standard"}</strong></div>
             </div>
-            <p className="batch-detail-note">Ordering will be available after the buyer order and payment workflow is completed.</p>
+            <Link className="dashboard-action-link" href={`/marketplace/${batch._id}/order`}>Place an order ↗</Link>
           </article>
         )}
       </section>
