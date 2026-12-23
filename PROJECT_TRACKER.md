@@ -261,3 +261,14 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Preserved the existing green, cream and muted-gold palette; the update focuses on hierarchy, spacing, typography, card treatment and responsive navigation.
 - Client commits: `c1064c4` (dashboard/profile redesign), `012b39d` (initials parsing adjustment), `bb219b7` (correct initials parsing).
 - Local verification is pending: pull latest client main, run lint/build, and inspect the Buyer, Farmer Group (verified and pending), and Admin dashboard states at desktop and mobile widths. No visual or build test is claimed until run locally.
+
+## 28. SSLCommerz hosted payment integration — 2026-12-24
+
+- Added the Payment transaction model with unique order and transaction references, gateway validation details, payment status, and paid timestamp.
+- Added authenticated Buyer payment initiation. The server derives the amount and buyer identity from the saved order, creates a gateway session, and returns only the hosted payment URL and transaction reference.
+- Added SSLCommerz success, fail, cancel and IPN handlers. Successful callbacks are validated server-to-server against the configured merchant credentials; transaction ID, amount and currency must match the saved payment. Risk-flagged transactions are held for review rather than marked paid. Repeated successful notifications are handled idempotently.
+- Mounted the payment routes and added URL-encoded form parsing for gateway callbacks.
+- Added the Buyer checkout payment action and a Pay now action on unpaid/failed order-history entries.
+- Server commits: `ea94436` (Payment model), `9a894c6` (payment session and validation routes), `b26de4a` (route mounting and callback parsing), plus the environment placeholder update.
+- Client commits: `afb7b78` (checkout payment action), `7f78129` (order-history payment retry).
+- **Configuration and verification still required:** add the merchant sandbox credentials to the server's private `.env`; set `SERVER_PUBLIC_URL` to a publicly reachable HTTPS API URL; configure the same IPN URL in the merchant panel; then test sandbox success, failure, cancellation, duplicate IPN, and amount mismatch. Do not mark payment as verified until those tests pass. Never commit real credentials.
