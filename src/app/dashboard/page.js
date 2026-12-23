@@ -82,7 +82,7 @@ export default function DashboardPage() {
                   : "Your account is waiting for admin verification. You can create batches after you are verified."}
               </div>
               {user.isVerified && (
-                <Link href="/dashboard/batches/new" className="dashboard-action-link">Create a harvest batch ↗</Link>
+                <div className="operator-dashboard-actions"><Link href="/dashboard/batches" className="dashboard-action-link">Manage my batches ↗</Link><Link href="/dashboard/orders/operator" className="dashboard-action-link">Manage orders ↗</Link><Link href="/dashboard/batches/new" className="dashboard-action-link">Create a harvest batch ↗</Link></div>
               )}
             </>
           )}
