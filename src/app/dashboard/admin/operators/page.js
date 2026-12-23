@@ -36,7 +36,10 @@ export default function AdminOperatorsPage() {
 
   useEffect(() => {
     if (!isPending && !session) router.replace("/login");
-    if (session?.user?.role === "admin") loadOperators();
+    if (session?.user?.role === "admin") {
+      const timer = setTimeout(loadOperators, 0);
+      return () => clearTimeout(timer);
+    }
   }, [isPending, session, router, loadOperators]);
 
   const approve = async (operatorId) => {
