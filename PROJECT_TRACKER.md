@@ -307,3 +307,9 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Server commits: `364b8c8` (marketplace seed script), `f890977` (seed command), `6614761` (server README).
 - Client commit: `f382be1` (client README).
 - Seeding and documentation are implemented but require local execution/review. The second verified Farmer Group account and sandbox-paid test orders are still required for assignment demonstration data.
+
+## 33. Payment retry correction — 2026-12-24
+
+- Removed the unique constraint from the Payment-to-Order reference while keeping the transaction ID unique. This allows a Buyer to retry a failed or cancelled payment without losing the previous transaction record.
+- Server commit: `b687f91`.
+- Sandbox retry and duplicate-callback tests remain pending.
