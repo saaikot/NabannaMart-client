@@ -1,42 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { authClient, API_URL } from "@/lib/auth-client";
+import { authClient } from "@/lib/auth-client";
+
+function getInitials(name = "") {
+  return name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() || "").join("") || "N";
+}
 
 export default function DashboardPage() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
-  const [apiStatus, setApiStatus] = useState("Not checked");
-  const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     if (!isPending && !session) router.replace("/login");
   }, [isPending, session, router]);
-
-  const verifyApiAccess = async () => {
-    setChecking(true);
-    setApiStatus("Checking...");
-    try {
-      const tokenResult = await authClient.token();
-      if (tokenResult.error || !tokenResult.data?.token) {
-        throw new Error(tokenResult.error?.message || "JWT token was not returned.");
-      }
-
-      const response = await fetch(`${API_URL}/api/test/protected`, {
-        headers: { Authorization: `Bearer ${tokenResult.data.token}` },
-      });
-      const result = await response.json();
-
-      if (!response.ok) throw new Error(result.message || "API authorization failed.");
-      setApiStatus("JWT verified successfully. Backend connection is working.");
-    } catch (error) {
-      setApiStatus(error.message || "Unable to verify API access.");
-    } finally {
-      setChecking(false);
-    }
-  };
 
   const signOut = async () => {
     await authClient.signOut();
@@ -45,57 +24,125 @@ export default function DashboardPage() {
   };
 
   if (isPending || !session) {
-    return <main className="dashboard-loading">Loading your account...</main>;
+    return <main className="premium-dashboard-loading"><span className="dashboard-loader" />Preparing your workspace...</main>;
   }
 
   const user = session.user;
-  const roleLabel = user.role === "operator" ? "Farmer Group" : user.role === "admin" ? "Administrator" : "Buyer";
+  const role = user.role || "user";
+  const roleLabel = role === "operator" ? "Farmer Group" : role === "admin" ? "Administrator" : "Buyer";
+  const verified = role !== "operator" || Boolean(user.isVerified);
+  const actions = role === "admin"
+    ? [
+        { number: "01", eyebrow: "ACCOUNT REVIEW", title: "Farmer Group applications", description: "Review new operator registrations and verify eligible groups.", href: "/dashboard/admin/operators", label: "Review applications" },
+      ]
+    : role === "operator"
+      ? [
+          { number: "01", eyebrow: "YOUR INVENTORY", title: "Manage harvest batches", description: "Review your listings, update availability and keep harvest details current.", href: "/dashboard/batches", label: "View my batches" },
+          { number: "02", eyebrow: "ORDER MANAGEMENT", title: "Buyer orders", description: "Review incoming orders and update each order as it moves forward.", href: "/dashboard/orders/operator", label: "Manage orders" },
+          ...(verified ? [{ number: "03", eyebrow: "NEW LISTING", title: "Create a harvest batch", description: "Publish a new crop batch to the NabannaMart marketplace.", href: "/dashboard/batches/new", label: "Create a batch" }] : []),
+        ]
+      : [
+          { number: "01", eyebrow: "DISCOVER CROPS", title: "Explore the marketplace", description: "Browse fresh harvests, compare listings and find crops from verified groups.", href: "/marketplace", label: "Explore marketplace" },
+          { number: "02", eyebrow: "YOUR PURCHASES", title: "Order history", description: "Keep track of your purchases, order progress and delivery information.", href: "/dashboard/orders", label: "View my orders" },
+        ];
 
   return (
-    <main className="dashboard-page">
-      <header className="dashboard-header">
-        <Link href="/" className="auth-brand">
+    <main className="premium-dashboard">
+      <aside className="dashboard-sidebar">
+        <Link href="/" className="dashboard-brand">
           <span className="brand-mark">N</span>
-          <span>Nabanna<span className="brand-highlight">Mart</span></span>
+          <span>Nabanna<span className="brand-highlight">Mart</span><small>FRESH FROM THE ROOTS</small></span>
         </Link>
-        <button type="button" className="dashboard-logout" onClick={signOut}>Sign out</button>
-      </header>
-      <section className="dashboard-content">
-        <span className="section-kicker">ACCOUNT OVERVIEW</span>
-        <h1>Welcome, {user.name || "there"}.</h1>
-        <p className="dashboard-intro">Your NabannaMart account is connected.</p>
-
-        <div className="dashboard-profile">
-          <div><span>Account name</span><strong>{user.name}</strong></div>
-          <div><span>Email address</span><strong>{user.email}</strong></div>
-          <div><span>Account type</span><strong>{roleLabel}</strong></div>
-          {user.district && <div><span>District</span><strong>{user.district}</strong></div>}
-          {user.farmName && <div><span>Farm / Group</span><strong>{user.farmName}</strong></div>}
-          {user.role === "admin" && (
-            <Link href="/dashboard/admin/operators" className="dashboard-action-link">Review Farmer Group applications ↗</Link>
-          )}
-          {user.role === "operator" && (
-            <>
-              <div className="dashboard-notice">
-                {user.isVerified
-                  ? "Your Farmer Group account is verified."
-                  : "Your account is waiting for admin verification. You can create batches after you are verified."}
-              </div>
-              {user.isVerified && (
-                <div className="operator-dashboard-actions"><Link href="/dashboard/batches" className="dashboard-action-link">Manage my batches ↗</Link><Link href="/dashboard/orders/operator" className="dashboard-action-link">Manage orders ↗</Link><Link href="/dashboard/batches/new" className="dashboard-action-link">Create a harvest batch ↗</Link></div>
-              )}
-            </>
-          )}
+        <div className="dashboard-sidebar-label">WORKSPACE</div>
+        <nav className="dashboard-side-nav" aria-label="Dashboard navigation">
+          <a className="active" href="#overview"><span className="side-nav-icon">⌂</span> Overview</a>
+          <a href="#profile"><span className="side-nav-icon">◉</span> My profile</a>
+          {role === "operator" && <>
+            <Link href="/dashboard/batches"><span className="side-nav-icon">▤</span> My batches</Link>
+            <Link href="/dashboard/orders/operator"><span className="side-nav-icon">▧</span> Orders</Link>
+          </>}
+          {role === "user" && <Link href="/dashboard/orders"><span className="side-nav-icon">▧</span> My orders</Link>}
+          {role === "admin" && <Link href="/dashboard/admin/operators"><span className="side-nav-icon">✓</span> Verification</Link>}
+          <Link href="/marketplace"><span className="side-nav-icon">⌕</span> Marketplace</Link>
+        </nav>
+        <div className="dashboard-sidebar-bottom">
+          <div className="sidebar-help-mark">N</div>
+          <p>Growing together,<br />from farm to family.</p>
+          <Link href="/">Visit marketplace ↗</Link>
         </div>
+      </aside>
 
-        <div className="dashboard-api">
-          <div>
-            <h2>Backend connection</h2>
-            <p>{apiStatus}</p>
+      <section className="dashboard-main">
+        <header className="premium-dashboard-topbar">
+          <div><span className="topbar-eyebrow">NABANNAMART / ACCOUNT</span><strong>My workspace</strong></div>
+          <div className="topbar-actions">
+            <span className="topbar-role">{roleLabel}</span>
+            <button type="button" className="premium-signout" onClick={signOut}>Sign out <span>↗</span></button>
           </div>
-          <button type="button" onClick={verifyApiAccess} disabled={checking}>
-            {checking ? "Verifying..." : "Test secure connection"}
-          </button>
+        </header>
+
+        <div className="dashboard-main-inner">
+          <section className="dashboard-welcome" id="overview">
+            <div className="welcome-copy">
+              <span className="premium-kicker"><i /> YOUR ACCOUNT, YOUR SPACE</span>
+              <h1>Good to have you<br /><em>{user.name?.split(" ")[0] || "here"}.</em></h1>
+              <p>Manage your account and everything you do with NabannaMart from one simple workspace.</p>
+            </div>
+            <div className="welcome-art" aria-hidden="true">
+              <div className="welcome-art-ring" />
+              <span className="welcome-art-letter">N</span>
+              <span className="welcome-art-caption">FRESH · LOCAL · CONNECTED</span>
+            </div>
+          </section>
+
+          {role === "operator" && (
+            <section className={verified ? "verification-strip is-verified" : "verification-strip is-pending"}>
+              <span className="verification-symbol">{verified ? "✓" : "!"}</span>
+              <div><strong>{verified ? "Farmer Group verified" : "Verification in progress"}</strong><p>{verified ? "Your account is verified. You can publish and manage harvest batches." : "Your account is waiting for admin verification. You can create batches after you are verified."}</p></div>
+              <span className="verification-status">{verified ? "VERIFIED" : "PENDING"}</span>
+            </section>
+          )}
+
+          <section className="dashboard-section-heading">
+            <div><span className="premium-kicker">GET THINGS DONE</span><h2>Your workspace</h2></div>
+            <p>Shortcuts to the things you use most.</p>
+          </section>
+
+          <section className="dashboard-action-grid">
+            {actions.map((action) => (
+              <article className="premium-action-card" key={action.number}>
+                <div className="action-card-top"><span>{action.eyebrow}</span><span>{action.number}</span></div>
+                <div className="action-card-symbol">{action.number === "01" ? "↗" : action.number === "02" ? "▤" : "＋"}</div>
+                <h3>{action.title}</h3>
+                <p>{action.description}</p>
+                <Link href={action.href}>{action.label}<span>↗</span></Link>
+              </article>
+            ))}
+          </section>
+
+          <section className="dashboard-profile-section" id="profile">
+            <div className="dashboard-section-heading profile-heading">
+              <div><span className="premium-kicker">YOUR INFORMATION</span><h2>Profile overview</h2></div>
+              <span className="profile-private-note">Your account details</span>
+            </div>
+            <div className="premium-profile-card">
+              <div className="profile-card-intro">
+                <div className="profile-avatar">{getInitials(user.name)}</div>
+                <div className="profile-identity"><h3>{user.name || "NabannaMart member"}</h3><p>{user.email}</p><span className="profile-role-chip">{roleLabel}</span></div>
+                <div className="profile-member-mark"><span>MEMBER</span><strong>NM</strong></div>
+              </div>
+              <div className="profile-detail-grid">
+                <div><span>Full name</span><strong>{user.name || "Not provided"}</strong></div>
+                <div><span>Email address</span><strong>{user.email || "Not provided"}</strong></div>
+                <div><span>Account type</span><strong>{roleLabel}</strong></div>
+                <div><span>Phone number</span><strong>{user.phone || "Not added yet"}</strong></div>
+                <div><span>District</span><strong>{user.district || "Not added yet"}</strong></div>
+                {role === "operator" && <div><span>Farmer Group / Farm</span><strong>{user.farmName || "Not added yet"}</strong></div>}
+              </div>
+            </div>
+          </section>
+
+          <footer className="premium-dashboard-footer"><span>© {new Date().getFullYear()} NabannaMart</span><span>Connecting harvests with homes.</span><Link href="/">Back to website ↗</Link></footer>
         </div>
       </section>
     </main>
