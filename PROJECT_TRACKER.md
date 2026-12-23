@@ -242,3 +242,11 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Marketplace batch queries now exclude batches whose harvest date has passed.
 - Order API now returns a more specific conflict message for expired, sold-out, or insufficient-stock batches.
 - Local lint/build and end-to-end order test are pending after pulling these changes.
+
+
+## 26. Operator batch and order management — 2026-12-23
+- Added an authenticated operator-only endpoint to list batches owned by the current operator, plus a verified-operator edit endpoint. Ownership is checked server-side; edits preserve quantities already reserved by existing orders.
+- Added operator-only order listing and controlled order-status transitions (pending to confirmed/cancelled, confirmed to processing/cancelled, processing to completed). Paid orders cannot be cancelled through this basic flow; refunds require payment integration.
+- Added Farmer Group dashboard shortcuts, a My Batches page with edit links, an edit form, and an Orders for My Batches page with status controls. Payment status remains separate and is read-only until SSLCommerz is integrated.
+- Server commits: dd63272 (batch listing/edit), 63ee1e9 (operator order management), 07d7a7d (authorization import fix). Client commits: c2bec83 (dashboard shortcuts), 5370004 (workspace styles), bcd6f28 (My Batches), 37842e0 (Operator Orders), fa2914f (Edit Batch).
+- Local syntax checks, client lint/build, and browser/API tests are pending. Do not mark verified until user runs the checks and tests ownership, editing, and order status transitions.
