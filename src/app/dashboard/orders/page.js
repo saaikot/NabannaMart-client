@@ -13,6 +13,7 @@ export default function MyOrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [payingOrderId, setPayingOrderId] = useState("");
 
   useEffect(() => {
     if (!isPending && !session) router.replace("/login");
@@ -43,6 +44,26 @@ export default function MyOrdersPage() {
     return () => { active = false; };
   }, [isPending, session]);
 
+  const retryPayment = async (orderId) => {
+    setError("");
+    setPayingOrderId(orderId);
+    try {
+      const tokenResult = await authClient.token();
+      if (tokenResult.error || !tokenResult.data?.token) throw new Error("Could not authenticate payment.");
+      const response = await fetch(`${API_URL}/api/payments/initiate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenResult.data.token}` },
+        body: JSON.stringify({ orderId }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.data?.paymentUrl) throw new Error(result.message || "Unable to start payment.");
+      window.location.assign(result.data.paymentUrl);
+    } catch (requestError) {
+      setError(requestError.message || "Unable to start payment.");
+      setPayingOrderId("");
+    }
+  };
+
   if (isPending || !session) return <main className="dashboard-loading">Checking your account...</main>;
 
   return (
@@ -65,6 +86,7 @@ export default function MyOrdersPage() {
                 <div className="buyer-order-heading"><div><span className="crop-origin">{order.orderNumber}</span><h2>{order.batchTitle}</h2></div><span className={`order-status order-status-${order.paymentStatus}`}>{order.paymentStatus}</span></div>
                 <p>{order.cropName} · {order.district} · Farmer Group: {order.operatorName}</p>
                 <div className="buyer-order-meta"><span>{order.quantity} {order.unit}</span><strong>{formatPrice(order.totalAmount)}</strong><span>{new Date(order.createdAt).toLocaleDateString("en-GB")}</span><span>Order: {order.status}</span></div>
+                {order.paymentStatus !== "paid" && order.status !== "cancelled" && <button type="button" className="checkout-submit order-pay-button" onClick={() => retryPayment(order._id)} disabled={payingOrderId === order._id}>{payingOrderId === order._id ? "Connecting..." : "Pay now"}<span>→</span></button> }
               </article>
             ))}
           </div>
