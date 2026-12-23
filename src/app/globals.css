@@ -1015,3 +1015,15 @@ a {
 .checkout-stock-dot.is-offline{background:#b45a4d}
 .checkout-unavailable{padding:13px 15px;border:1px solid #f0d5cd;border-radius:9px;background:#fff6f3;color:#9a4438;font-size:12px;line-height:1.7}
 @media(max-width:760px){.checkout-layout{grid-template-columns:1fr}.checkout-summary{position:static;grid-row:1}.checkout-fields{grid-template-columns:1fr}.checkout-field-full{grid-column:auto}.checkout-shell{padding:22px}}
+
+
+.operator-dashboard-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding:18px;background:#fff}
+.operator-workspace-list{display:grid;gap:14px;margin-top:28px}
+.operator-workspace-card{padding:22px;border:1px solid #e2e9e1;border-radius:14px;background:#fff}
+.operator-workspace-card h2{margin:8px 0;color:#20372a;font:400 23px Georgia,serif}
+.operator-workspace-card p{color:#718076;font-size:12px;line-height:1.7}
+.operator-workspace-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.operator-workspace-actions a,.operator-workspace-actions button{padding:10px 14px;border:1px solid #dce4dc;border-radius:8px;background:#fff;color:#24563a;font-size:12px;font-weight:700;cursor:pointer}
+.operator-workspace-actions button{background:#173e2b;color:#fff;border-color:#173e2b}
+.operator-order-status{display:grid;gap:8px;min-width:170px;color:#687568;font-size:11px}
+.operator-order-status select{padding:10px;border:1px solid #dce4dc;border-radius:8px;background:#fff;color:#20372a}
