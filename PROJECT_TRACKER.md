@@ -272,3 +272,19 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Server commits: `ea94436` (Payment model), `9a894c6` (payment session and validation routes), `b26de4a` (route mounting and callback parsing), plus the environment placeholder update.
 - Client commits: `afb7b78` (checkout payment action), `7f78129` (order-history payment retry).
 - **Configuration and verification still required:** add the merchant sandbox credentials to the server's private `.env`; set `SERVER_PUBLIC_URL` to a publicly reachable HTTPS API URL; configure the same IPN URL in the merchant panel; then test sandbox success, failure, cancellation, duplicate IPN, and amount mismatch. Do not mark payment as verified until those tests pass. Never commit real credentials.
+
+## 29. Gemini agricultural assistant — 2026-12-24
+
+- Added an authenticated server-side Gemini API route. The API key remains on the server and is never sent to the browser.
+- Added prompt boundaries for Bangladesh-focused crop planning, cultivation basics, harvest handling and storage, plus a reminder to seek local agricultural extension advice for high-impact crop-health or pesticide decisions.
+- Added bounded message/history validation and concise error handling for unavailable or rate-limited Gemini responses.
+- Added the responsive `/assistant` chat page with starter questions, conversation history, loading/error states and workspace navigation. Added an entry in the dashboard for Buyer, Farmer Group and Admin accounts.
+- Server commits: `cbe7888` (Gemini route), `f49ee3b` (mount route), `a509f63` (environment placeholders), `244a59f` (REST request field-name correction).
+- Client commits: `d1766e1` (assistant page), `b58fdb4` (dashboard navigation), `e6f109e` (chat styling).
+- **Configuration and verification still required:** set `GEMINI_API_KEY` in the private server `.env`; confirm the selected `GEMINI_MODEL` is enabled for the Google AI Studio project; pull both repositories; run server syntax checks and client lint/build; then test an authenticated question. Do not claim the live AI call works until tested with the user's key.
+
+## 30. Payment validation hardening — 2026-12-24
+
+- Adjusted the SSLCommerz validation handler to accept both `VALID` and `VALIDATED` statuses while still matching the saved transaction ID, validation ID, order reference, BDT currency and exact amount.
+- Shortened generated transaction IDs to stay within the gateway's documented 30-character limit.
+- This is a code hardening change; sandbox callback and IPN tests remain pending.
