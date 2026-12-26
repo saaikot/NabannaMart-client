@@ -57,6 +57,7 @@ export default function AuthPanel({ mode = "login" }) {
       }
     } catch (requestError) {
       setError(requestError.message || "Unable to start Google sign-in.");
+    } finally {
       setLoading(false);
     }
   };
