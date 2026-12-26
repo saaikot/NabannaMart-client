@@ -20,7 +20,7 @@ NabannaMart is a farm-to-home harvest pre-order marketplace built with Next.js. 
 
    ```env
    NEXT_PUBLIC_API_URL=http://localhost:5000
-NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true
+   NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true
    ```
 
 3. Start the frontend:
@@ -54,9 +54,13 @@ NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true
 - Farmer Group (`operator`): create and manage batches and fulfil orders after Admin verification.
 - Admin (`admin`): verify Farmer Groups and view platform analytics.
 
-## Payment demonstration
+## Payment demonstration and order rules
 
-If SSLCommerz sandbox credentials are unavailable, set `NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true` in `.env.local` and `ENABLE_DEMO_PAYMENTS=true` in the server `.env`, then restart/rebuild both applications. The Buyer sees a clearly labelled Demo pay option in checkout and order history. This records a simulated payment for evaluation only; it does not contact SSLCommerz and no real money is charged. Keep demo mode disabled outside demonstrations. SSLCommerz remains separately implemented and requires merchant sandbox credentials plus a publicly reachable HTTPS callback URL for end-to-end gateway verification.
+If SSLCommerz sandbox credentials are unavailable, set `NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true` in `.env.local` and `ENABLE_DEMO_PAYMENTS=true` in the server `.env`, then restart both applications. The Buyer sees a clearly labelled Demo pay option in checkout and order history. This records a simulated payment for evaluation only; it does not contact SSLCommerz and no real money is charged.
+
+A paid order cannot be paid a second time. A cancelled order cannot be reopened or reused for a new purchase; the Buyer must create a new order. If a paid order is cancelled, its payment status becomes `refund_pending` for manual refund review. This status does not mean an actual SSLCommerz refund has been issued. Keep demo mode disabled outside demonstrations.
+
+SSLCommerz requires merchant sandbox credentials and a publicly reachable HTTPS callback URL for end-to-end gateway verification.
 
 ## Validation
 
