@@ -28,8 +28,8 @@ export default function SiteHeader() {
         <nav className="desktop-nav">
           <Link href="/">Home</Link>
           <Link href="/marketplace">Marketplace</Link>
-          <Link href="/#how-it-works">How it works</Link>
-          <Link href="/#about">About us</Link>
+          <Link href="/about#how-it-works">How it works</Link>
+          <Link href="/about">About us</Link>
         </nav>
 
         <div className="nav-actions">
