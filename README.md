@@ -40,6 +40,9 @@ NabannaMart is a farm-to-home harvest pre-order marketplace built with Next.js. 
 - `/marketplace/[id]/order` — Buyer checkout with SSLCommerz and optional demo payment
 - `/dashboard` — role-aware workspace and profile overview
 - `/dashboard/orders` — Buyer order history and payment retry
+- `/dashboard/payments` — Buyer payment history
+- `/dashboard/profile` — Edit profile details
+- `/about` — How NabannaMart works
 - `/dashboard/batches` — Farmer Group inventory
 - `/dashboard/batches/new` — create a harvest batch
 - `/dashboard/batches/[id]/edit` — edit an owned batch
