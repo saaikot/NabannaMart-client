@@ -19,7 +19,7 @@ export default function MyOrdersPage() {
   useEffect(() => {
     const status = new URLSearchParams(window.location.search).get("payment");
     const messages = {
-      success: "Payment completed and verified successfully.",
+      success: new URLSearchParams(window.location.search).get("mode") === "demo" ? "Demo payment recorded successfully. No real money was charged." : "Payment completed and verified successfully.",
       failed: "Payment was not completed. You can retry from this order.",
       cancelled: "Payment was cancelled. Your order remains unpaid.",
       review: "Payment was received but needs manual verification. Contact the administrator.",
@@ -59,6 +59,27 @@ export default function MyOrdersPage() {
     loadOrders();
     return () => { active = false; };
   }, [isPending, session]);
+
+  const demoPayment = async (orderId) => {
+    setError("");
+    setPayingOrderId(orderId);
+    try {
+      const tokenResult = await authClient.token();
+      if (tokenResult.error || !tokenResult.data?.token) throw new Error("Could not authenticate demo payment.");
+      const response = await fetch(`${API_URL}/api/payments/demo`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenResult.data.token}` },
+        body: JSON.stringify({ orderId }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Demo payment could not be completed.");
+      router.replace("/dashboard/orders?payment=success&mode=demo");
+      window.location.reload();
+    } catch (requestError) {
+      setError(requestError.message || "Unable to complete demo payment.");
+      setPayingOrderId("");
+    }
+  };
 
   const retryPayment = async (orderId) => {
     setError("");
@@ -104,6 +125,7 @@ export default function MyOrdersPage() {
                 <p>{order.cropName} · {order.district} · Farmer Group: {order.operatorName}</p>
                 <div className="buyer-order-meta"><span>{order.quantity} {order.unit}</span><strong>{formatPrice(order.totalAmount)}</strong><span>{new Date(order.createdAt).toLocaleDateString("en-GB")}</span><span>Order: {order.status}</span></div>
                 {order.paymentStatus !== "paid" && order.status !== "cancelled" && <button type="button" className="checkout-submit order-pay-button" onClick={() => retryPayment(order._id)} disabled={payingOrderId === order._id}>{payingOrderId === order._id ? "Connecting..." : "Pay now"}<span>→</span></button> }
+                {process.env.NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS === "true" && order.paymentStatus !== "paid" && order.status !== "cancelled" && <button type="button" className="checkout-submit order-pay-button" onClick={() => demoPayment(order._id)} disabled={payingOrderId === order._id}>{payingOrderId === order._id ? "Processing..." : "Demo pay"}<span>→</span></button>}
               </article>
             ))}
           </div>
