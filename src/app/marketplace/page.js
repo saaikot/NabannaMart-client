@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { API_URL } from "@/lib/auth-client";
 import SiteHeader from "@/components/layout/SiteHeader";
 
@@ -28,7 +29,7 @@ const icons = {
 const formatPrice = (price) =>
   new Intl.NumberFormat("en-BD", { style: "currency", currency: "BDT", maximumFractionDigits: 0 }).format(price);
 
-export default function MarketplacePage() {
+function MarketplaceContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [category, setCategory] = useState("all");
@@ -160,6 +161,10 @@ export default function MarketplacePage() {
             ))}
           </div>
           <label className="marketplace-sort">
+            District
+            <input value={district} onChange={(event) => { setDistrict(event.target.value); setPage(1); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); pushFilters({ district: district.trim(), page: "1" }); } }} placeholder="Any district" aria-label="Filter by district" />
+          </label>
+          <label className="marketplace-sort">
             Sort by
             <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); pushFilters({ sort: event.target.value, page: "1" }); }}>
               <option value="newest">Recently added</option>
@@ -236,4 +241,8 @@ export default function MarketplacePage() {
       </section>
     </main>
   );
+}
+
+export default function MarketplacePage() {
+  return <Suspense fallback={<main className="marketplace-message">Loading marketplace filters...</main>}><MarketplaceContent /></Suspense>;
 }
