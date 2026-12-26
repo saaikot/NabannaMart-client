@@ -127,8 +127,8 @@ export default function PlaceOrderPage() {
               <span className="section-kicker">ORDER RECEIVED</span>
             </div>
             <div className="order-success-copy">
-              <h1>Your order is confirmed.</h1>
-              <p>Your harvest selection has been saved. Complete payment securely to move your order forward.</p>
+              <h1>Your order has been placed.</h1>
+              <p>Your order is saved. Complete payment securely before the farmer group begins fulfilment.</p>
             </div>
             <div className="order-success-summary">
               <div>
