@@ -354,3 +354,12 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Next verification: query `GET /api/batches` and inspect `pagination.total` plus visible batch availability. Public listing excludes sold-out and expired records, so the visible count is expected to be lower than the 12 seeded records.
 - User also observed that login/logout in two tabs of the same browser profile at `http://localhost:3001` is shared. This is expected cookie-based session behavior: tabs on the same origin share the browser's Better Auth session; logging out in one tab invalidates it for the others. Separate independent sessions require a different browser profile or a separate browser.
 - Server startup emitted a Better Auth warning `User not found` once. The seed subsequently completed successfully; investigate this warning only if it repeats during normal login/session requests or causes an actual auth failure.
+
+
+## 39. Seeded marketplace API verification — 2026-12-26
+
+- User restarted the Express API after the standalone seed process had exited. `GET /api/health` then returned `success: true`.
+- User verified `GET /api/batches` successfully: 8 visible batches and `pagination.total = 8`.
+- The 12 seeded records include different listing states; the public endpoint correctly exposes the 8 currently available listings while sold-out and expired records are excluded.
+- Marketplace seed and public batch-list API are now verified against the local MongoDB database.
+- Next: test Buyer checkout/order creation and buyer order history; then verify Operator order management and Admin analytics. Payment remains unverified until SSLCommerz sandbox callbacks are tested.
