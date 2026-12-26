@@ -25,7 +25,10 @@ export default function MyOrdersPage() {
       review: "Payment was received but needs manual verification. Contact the administrator.",
       pending: "Payment verification is pending. Refresh your orders in a moment.",
     };
-    if (status && messages[status]) setPaymentNotice(messages[status]);
+    if (status && messages[status]) {
+      const timer = window.setTimeout(() => setPaymentNotice(messages[status]), 0);
+      return () => window.clearTimeout(timer);
+    }
   }, []);
 
   useEffect(() => {
