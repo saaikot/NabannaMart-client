@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { API_URL } from "@/lib/auth-client";
 import SiteHeader from "@/components/layout/SiteHeader";
 
@@ -28,8 +29,11 @@ const formatPrice = (price) =>
   new Intl.NumberFormat("en-BD", { style: "currency", currency: "BDT", maximumFractionDigits: 0 }).format(price);
 
 export default function MarketplacePage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
+  const [district, setDistrict] = useState("");
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
   const [batches, setBatches] = useState([]);
@@ -39,12 +43,24 @@ export default function MarketplacePage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const selected = new URLSearchParams(window.location.search).get("category");
-    if (categories.some((item) => item.id === selected)) {
-      const timer = setTimeout(() => setCategory(selected), 0);
-      return () => clearTimeout(timer);
+    const selected = searchParams.get("category") || "all";
+    const selectedSort = searchParams.get("sort") || "newest";
+    const selectedPage = Math.max(1, Number.parseInt(searchParams.get("page") || "1", 10) || 1);
+    setCategory(categories.some((item) => item.id === selected) ? selected : "all");
+    setSearch(searchParams.get("search") || "");
+    setDistrict(searchParams.get("district") || "");
+    setSort(["newest", "price_asc", "price_desc", "harvest_soonest"].includes(selectedSort) ? selectedSort : "newest");
+    setPage(selectedPage);
+  }, [searchParams]);
+
+  const pushFilters = (updates) => {
+    const params = new URLSearchParams(searchParams.toString());
+    for (const [key, value] of Object.entries(updates)) {
+      if (value === "" || value === null || value === undefined || value === "all") params.delete(key);
+      else params.set(key, String(value));
     }
-  }, []);
+    router.push(`/marketplace?${params.toString()}`, { scroll: false });
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -55,6 +71,7 @@ export default function MarketplacePage() {
         const params = new URLSearchParams({ page: String(page), sort });
         if (category !== "all") params.set("category", category);
         if (search.trim()) params.set("search", search.trim());
+        if (district.trim()) params.set("district", district.trim());
 
         const [batchResponse, cropResponse] = await Promise.all([
           fetch(`${API_URL}/api/batches?${params.toString()}`, {
@@ -96,7 +113,7 @@ export default function MarketplacePage() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [category, search, sort, page]);
+  }, [category, search, district, sort, page]);
 
   const selectedLabel = useMemo(
     () => categories.find((item) => item.id === category)?.label || "All crops",
@@ -113,7 +130,7 @@ export default function MarketplacePage() {
           <p>Explore fresh harvests offered by verified agricultural communities.</p>
           <div className="marketplace-search">
             <span>⌕</span>
-            <input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Search crops, batches or districts..." aria-label="Search marketplace" />
+            <input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); pushFilters({ search: search.trim(), page: "1" }); } }} placeholder="Search crops and batches..." aria-label="Search marketplace" />
           </div>
         </div>
       </section>
@@ -136,7 +153,7 @@ export default function MarketplacePage() {
                 type="button"
                 key={item.id}
                 className={category === item.id ? "market-filter active" : "market-filter"}
-                onClick={() => { setCategory(item.id); setPage(1); }}
+                onClick={() => { setCategory(item.id); setPage(1); pushFilters({ category: item.id, page: "1" }); }}
               >
                 {item.label}
               </button>
@@ -144,7 +161,7 @@ export default function MarketplacePage() {
           </div>
           <label className="marketplace-sort">
             Sort by
-            <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); }}>
+            <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); pushFilters({ sort: event.target.value, page: "1" }); }}>
               <option value="newest">Recently added</option>
               <option value="price_asc">Price: low to high</option>
               <option value="price_desc">Price: high to low</option>
@@ -181,9 +198,9 @@ export default function MarketplacePage() {
             </div>
             {pagination.totalPages > 1 && (
               <div className="marketplace-pagination">
-                <button type="button" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>Previous</button>
+                <button type="button" disabled={page <= 1} onClick={() => { setPage((current) => current - 1); pushFilters({ page: String(Math.max(1, page - 1)) }); }}>Previous</button>
                 <span>Page {page} of {pagination.totalPages}</span>
-                <button type="button" disabled={page >= pagination.totalPages} onClick={() => setPage((current) => current + 1)}>Next</button>
+                <button type="button" disabled={page >= pagination.totalPages} onClick={() => { setPage((current) => current + 1); pushFilters({ page: String(page + 1) }); }}>Next</button>
               </div>
             )}
           </>
