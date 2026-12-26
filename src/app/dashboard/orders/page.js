@@ -14,6 +14,19 @@ export default function MyOrdersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [payingOrderId, setPayingOrderId] = useState("");
+  const [paymentNotice, setPaymentNotice] = useState("");
+
+  useEffect(() => {
+    const status = new URLSearchParams(window.location.search).get("payment");
+    const messages = {
+      success: "Payment completed and verified successfully.",
+      failed: "Payment was not completed. You can retry from this order.",
+      cancelled: "Payment was cancelled. Your order remains unpaid.",
+      review: "Payment was received but needs manual verification. Contact the administrator.",
+      pending: "Payment verification is pending. Refresh your orders in a moment.",
+    };
+    if (status && messages[status]) setPaymentNotice(messages[status]);
+  }, []);
 
   useEffect(() => {
     if (!isPending && !session) router.replace("/login");
@@ -76,6 +89,7 @@ export default function MyOrdersPage() {
         <span className="section-kicker">BUYER ACCOUNT</span>
         <h1>My orders</h1>
         <p className="dashboard-intro">Track the harvest batches you have ordered.</p>
+        {paymentNotice && <div className="marketplace-message">{paymentNotice}</div>}
         {error && <p className="auth-error">{error}</p>}
         {loading ? <div className="marketplace-message">Loading your orders...</div> : orders.length === 0 ? (
           <div className="marketplace-empty"><h3>No orders yet</h3><p>Your confirmed orders will appear here.</p><Link href="/marketplace" className="dashboard-action-link">Explore marketplace</Link></div>
