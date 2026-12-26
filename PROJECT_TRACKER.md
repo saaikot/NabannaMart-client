@@ -373,3 +373,14 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - Client commits: `8dc58b8` (checkout payment guidance), `ef51297` (payment return status messages).
 - The server-side payment route and callback validation are already present and mounted. Live sandbox verification is still blocked until valid SSLCommerz sandbox Store ID/password are configured in the private server `.env`, and `SERVER_PUBLIC_URL` points to a publicly reachable HTTPS tunnel/deployment. A localhost URL cannot receive gateway callbacks.
 - After pulling, run client lint/build and server syntax check. Then test gateway session creation and the complete sandbox success/fail/cancel return flow. Never set `SSLCOMMERZ_IS_LIVE=true` for this assignment test and never commit merchant credentials.
+
+
+## 41. Optional demo payment flow — 2026-12-26
+
+- Added an opt-in authenticated `POST /api/payments/demo` endpoint. It checks the feature flag, Buyer identity, order ownership, cancellation state and server-stored order payment status/amount before recording a clearly marked simulated payment. It does not call SSLCommerz and no money is charged.
+- Added a Demo pay action to new-order checkout and unpaid order history when `NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true`.
+- Kept the existing SSLCommerz hosted checkout, callback validation and retry flow unchanged.
+- Added server `.env.example` setting `ENABLE_DEMO_PAYMENTS=true` as a local demonstration default, plus setup and safety notes in both READMEs. In the actual private `.env` and client `.env.local`, explicitly enable the corresponding flags for the classroom demo.
+- Server commits: `e3c7875` (demo payment endpoint), `05b42f6` (environment example), `ced0493` (server setup documentation).
+- Client commits: `d590cdd` (checkout demo action), `0c899cc` (order-history retry action), `6a879ea` (refresh after demo payment), `b4083fb` (client setup documentation).
+- **Verification pending:** pull both repositories, set the two demo flags locally, restart the server and client, run server syntax checks and client lint/build, then test a Buyer demo payment and confirm the order history shows `paid`. This is a simulation, not an SSLCommerz sandbox transaction.
