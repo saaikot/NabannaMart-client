@@ -13,7 +13,7 @@ export default function NewBatchPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [form, setForm] = useState({ cropId: "", title: "", description: "", price: "", quantity: "", harvestDate: "", isOrganic: false });
+  const [form, setForm] = useState({ cropId: "", title: "", description: "", price: "", quantity: "", minOrderKg: "1", deliveryCharge: "0", harvestDate: "", isOrganic: false });
 
   useEffect(() => {
     if (!isPending && !session) router.replace("/login");
@@ -52,7 +52,7 @@ export default function NewBatchPage() {
       const response = await fetch(`${API_URL}/api/batches`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenResult.data.token}` },
-        body: JSON.stringify({ ...form, price: Number(form.price), quantity: Number(form.quantity) }),
+        body: JSON.stringify({ ...form, price: Number(form.price), quantity: Number(form.quantity), minOrderKg: Number(form.minOrderKg), deliveryCharge: Number(form.deliveryCharge) }),
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Batch could not be created.");
@@ -95,6 +95,8 @@ export default function NewBatchPage() {
             <div className="batch-form-grid">
               <label>Price per unit (BDT)<input name="price" type="number" min="0.01" step="0.01" value={form.price} onChange={update} required /></label>
               <label>Available quantity<input name="quantity" type="number" min="0.01" step="0.01" value={form.quantity} onChange={update} required /></label>
+              <label>Minimum order quantity<input name="minOrderKg" type="number" min="1" step="1" value={form.minOrderKg} onChange={update} required /></label>
+              <label>Delivery charge (BDT)<input name="deliveryCharge" type="number" min="0" step="0.01" value={form.deliveryCharge} onChange={update} required /></label>
             </div>
             <label>Harvest date<input name="harvestDate" type="date" value={form.harvestDate} onChange={update} required /></label>
             <label className="batch-organic-check"><input name="isOrganic" type="checkbox" checked={form.isOrganic} onChange={update} />This batch is organically produced</label>
