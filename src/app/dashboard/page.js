@@ -36,6 +36,9 @@ export default function DashboardPage() {
         { number: "01", eyebrow: "PLATFORM ANALYTICS", title: "Platform overview", description: "Monitor users, inventory, orders, payment totals and recent marketplace activity.", href: "/dashboard/admin", label: "View analytics" },
         { number: "02", eyebrow: "ACCOUNT REVIEW", title: "Farmer Group applications", description: "Review new operator registrations and verify eligible groups.", href: "/dashboard/admin/operators", label: "Review applications" },
         { number: "03", eyebrow: "MARKETPLACE INVENTORY", title: "All harvest batches", description: "View and monitor all crop batches published by Farmer Groups.", href: "/dashboard/admin/batches", label: "View all batches" },
+        { number: "04", eyebrow: "CROP CATALOG", title: "Manage crops", description: "Create, update and manage the active crop catalog.", href: "/dashboard/admin/crops", label: "Manage crops" },
+        { number: "05", eyebrow: "USER DIRECTORY", title: "Platform users", description: "Review user accounts and Farmer Group verification.", href: "/dashboard/admin/users", label: "View users" },
+        { number: "06", eyebrow: "PAYMENT MONITORING", title: "Transactions", description: "Review payment attempts and confirmed revenue.", href: "/dashboard/admin/transactions", label: "View transactions" },
       ]
     : role === "operator"
       ? [
@@ -46,6 +49,7 @@ export default function DashboardPage() {
       : [
           { number: "01", eyebrow: "DISCOVER CROPS", title: "Explore the marketplace", description: "Browse fresh harvests, compare listings and find crops from verified groups.", href: "/marketplace", label: "Explore marketplace" },
           { number: "02", eyebrow: "YOUR PURCHASES", title: "Order history", description: "Keep track of your purchases, order progress and delivery information.", href: "/dashboard/orders", label: "View my orders" },
+          { number: "03", eyebrow: "PAYMENT RECORDS", title: "Payment history", description: "Review your payment attempts and completed transactions.", href: "/dashboard/payments", label: "View payments" },
         ];
 
   actions.push({ number: "AI", eyebrow: "AGRICULTURAL GUIDANCE", title: "Nabanna AI assistant", description: "Get practical information about crop planning, cultivation, harvest handling and storage.", href: "/assistant", label: "Ask Nabanna AI" });
@@ -60,16 +64,16 @@ export default function DashboardPage() {
         <div className="dashboard-sidebar-label">WORKSPACE</div>
         <nav className="dashboard-side-nav" aria-label="Dashboard navigation">
           <a className="active" href="#overview"><span className="side-nav-icon">⌂</span> Overview</a>
-          <a href="#profile"><span className="side-nav-icon">◉</span> My profile</a>
+          <a href="#profile"><span className="side-nav-icon">◉</span> My profile</a><Link href="/dashboard/profile"><span className="side-nav-icon">✎</span> Edit profile</Link>
           {role === "operator" && <>
             <Link href="/dashboard/batches"><span className="side-nav-icon">▤</span> My batches</Link>
             <Link href="/dashboard/orders/operator"><span className="side-nav-icon">▧</span> Orders</Link>
           </>}
-          {role === "user" && <Link href="/dashboard/orders"><span className="side-nav-icon">▧</span> My orders</Link>}
+          {role === "user" && <><Link href="/dashboard/orders"><span className="side-nav-icon">▧</span> My orders</Link><Link href="/dashboard/payments"><span className="side-nav-icon">৳</span> Payments</Link></>}
           {role === "admin" && <>
             <Link href="/dashboard/admin"><span className="side-nav-icon">▥</span> Analytics</Link>
             <Link href="/dashboard/admin/operators"><span className="side-nav-icon">✓</span> Verification</Link>
-            <Link href="/dashboard/admin/batches"><span className="side-nav-icon">▤</span> All batches</Link>
+            <Link href="/dashboard/admin/batches"><span className="side-nav-icon">▤</span> All batches</Link><Link href="/dashboard/admin/crops"><span className="side-nav-icon">◈</span> Crops</Link><Link href="/dashboard/admin/users"><span className="side-nav-icon">◎</span> Users</Link><Link href="/dashboard/admin/transactions"><span className="side-nav-icon">৳</span> Transactions</Link>
           </>}
           <Link href="/marketplace"><span className="side-nav-icon">⌕</span> Marketplace</Link>
           <Link href="/assistant"><span className="side-nav-icon">✳</span> Nabanna AI</Link>
