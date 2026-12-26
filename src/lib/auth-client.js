@@ -1,12 +1,14 @@
+
 "use client";
 
 import { createAuthClient } from "better-auth/react";
 import { inferAdditionalFields, jwtClient } from "better-auth/client/plugins";
 
-const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+// Requests use the current frontend origin.
+// Next.js rewrites proxy /api/* requests to the backend.
+const baseURL = "";
 
 export const authClient = createAuthClient({
-  baseURL,
   fetchOptions: {
     credentials: "include",
   },
