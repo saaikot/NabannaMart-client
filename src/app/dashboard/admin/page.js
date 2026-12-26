@@ -55,7 +55,7 @@ export default function AdminOverviewPage() {
     <main className="admin-overview-page">
       <header className="admin-overview-header">
         <Link href="/dashboard" className="auth-brand"><span className="brand-mark">N</span><span>Nabanna<span className="brand-highlight">Mart</span></span></Link>
-        <nav><Link href="/dashboard/admin/batches">All harvest batches</Link><Link href="/dashboard/admin/operators">Farmer Group verification</Link><Link href="/dashboard">Workspace</Link></nav>
+        <nav><Link href="/dashboard/admin/crops">Crop catalog</Link><Link href="/dashboard/admin/users">Users</Link><Link href="/dashboard/admin/batches">All harvest batches</Link><Link href="/dashboard/admin/transactions">Transactions</Link><Link href="/dashboard/admin/operators">Farmer Group verification</Link><Link href="/dashboard">Workspace</Link></nav>
       </header>
       <section className="admin-overview-content">
         <div className="admin-overview-title"><div><span className="section-kicker">ADMINISTRATION</span><h1>Platform overview</h1><p>Live summary of marketplace activity and platform operations.</p></div><span className="admin-live-label">LIVE DATA</span></div>
