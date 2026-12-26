@@ -45,6 +45,7 @@ NabannaMart is a farm-to-home harvest pre-order marketplace built with Next.js. 
 - `/dashboard/batches/[id]/edit` — edit an owned batch
 - `/dashboard/orders/operator` — manage incoming orders
 - `/dashboard/admin` — Admin platform analytics
+- `/dashboard/admin/batches` — read-only monitoring of all Farmer Group harvest listings
 - `/dashboard/admin/operators` — verify Farmer Groups
 - `/assistant` — Gemini-powered agricultural information assistant
 
@@ -92,4 +93,6 @@ Provide the Admin, verified Farmer Group Operator, and Buyer test account creden
 
 ## Live URL
 
-Pending production deployment. Replace this line with the actual Vercel production URL before final submission.
+Production client: https://nabanna-mart-client.vercel.app/
+
+Production API: https://nabannamart-api.onrender.com/api/health
