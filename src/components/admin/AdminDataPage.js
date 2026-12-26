@@ -43,7 +43,11 @@ export default function AdminDataPage({ resource, heading, description }) {
     if (!isPending && !session) router.replace("/login");
     if (!isPending && session?.user?.role && session.user.role !== "admin") router.replace("/dashboard");
   }, [isPending, session, router]);
-  useEffect(() => { if (session?.user?.role === "admin") load(); }, [session, load]);
+  useEffect(() => {
+    if (session?.user?.role !== "admin") return undefined;
+    const timer = setTimeout(() => load(), 0);
+    return () => clearTimeout(timer);
+  }, [session, load]);
 
   const request = async (path, method, body) => {
     const tokenResult = await authClient.token();
