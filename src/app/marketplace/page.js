@@ -134,7 +134,7 @@ function MarketplaceContent() {
           <p>Explore fresh harvests offered by verified agricultural communities.</p>
           <div className="marketplace-search">
             <span>⌕</span>
-            <input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); pushFilters({ search: search.trim(), page: "1" }); } }} placeholder="Search crops and batches..." aria-label="Search marketplace" />
+            <input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} onBlur={() => pushFilters({ search: search.trim(), page: "1" })} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); pushFilters({ search: search.trim(), page: "1" }); } }} placeholder="Search crops and batches..." aria-label="Search marketplace" />
           </div>
         </div>
       </section>
@@ -165,7 +165,7 @@ function MarketplaceContent() {
           </div>
           <label className="marketplace-sort">
             District
-            <input value={district} onChange={(event) => { setDistrict(event.target.value); setPage(1); }} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); pushFilters({ district: district.trim(), page: "1" }); } }} placeholder="Any district" aria-label="Filter by district" />
+            <input value={district} onChange={(event) => { setDistrict(event.target.value); setPage(1); }} onBlur={() => pushFilters({ district: district.trim(), page: "1" })} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); pushFilters({ district: district.trim(), page: "1" }); } }} placeholder="Any district" aria-label="Filter by district" />
           </label>
           <label className="marketplace-sort">
             Sort by
