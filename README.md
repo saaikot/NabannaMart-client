@@ -1,104 +1,162 @@
 # NabannaMart
 
-NabannaMart is a farm-to-home harvest pre-order marketplace built with Next.js. Buyers can discover crop batches and place orders, verified Farmer Groups can manage listings and incoming orders, and Administrators can review operators and monitor platform activity.
+**A farm-to-home harvest marketplace connecting Buyers with verified Farmer Groups.**
 
-## Requirements
+NabannaMart helps Buyers discover fresh crop batches, place pre-orders and track fulfilment. Verified Farmer Groups can publish and manage harvest listings and process incoming orders, while Administrators oversee Farmer Group verification, crop catalogues, transactions and marketplace activity.
+
+## Project links
+
+| Resource | URL |
+|---|---|
+| Production application | https://nabanna-mart-client.vercel.app/ |
+| Backend API health | https://nabannamart-api.onrender.com/api/health |
+| Client repository | https://github.com/saaikot/NabannaMart-client |
+| Server repository | https://github.com/saaikot/NabannaMart-server |
+
+## Key capabilities
+
+- **Marketplace discovery:** browse crop batches and view listing details.
+- **Role-based workspaces:** separate Buyer, Farmer Group and Admin experiences.
+- **Authentication:** email-based authentication and Google sign-in through Better Auth.
+- **Harvest management:** verified Farmer Groups can create, edit and manage their own batches.
+- **Order fulfilment:** Buyers can review orders and follow their fulfilment status; operators can process incoming orders.
+- **Payments:** SSLCommerz checkout integration, payment history and a clearly labelled demo-payment mode for evaluation.
+- **Administration:** Farmer Group verification, crop catalog management, batch monitoring and transaction oversight.
+- **Agricultural assistant:** Gemini-powered assistant for general agricultural information.
+
+## Technology stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 16, React 19, JavaScript |
+| Styling | Tailwind CSS 4 |
+| Authentication | Better Auth |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB, Mongoose |
+| Payments | SSLCommerz |
+| AI | Google Gemini API |
+| Hosting | Vercel (client), Render (API) |
+
+## User roles
+
+| Role | Permissions |
+|---|---|
+| Buyer (`user`) | Discover batches, place orders, view order and payment history, manage profile and use the agricultural assistant. |
+| Farmer Group (`operator`) | After Admin verification, create and manage owned harvest batches and process incoming orders. |
+| Admin (`admin`) | Verify Farmer Groups, manage the crop catalog and monitor users, batches, payments and platform activity. |
+
+Newly registered accounts, including Google sign-ins, receive the Buyer role by default. Farmer Group access requires the applicable verification workflow.
+
+## Getting started
+
+### Prerequisites
 
 - Node.js 20 or newer
 - npm
-- NabannaMart Express API running locally or deployed
+- A running NabannaMart API
+- MongoDB connection configured on the API
 
-## Local setup
+### 1. Clone and install
 
-1. Install dependencies:
+```bash
+git clone https://github.com/saaikot/NabannaMart-client.git
+cd NabannaMart-client
+npm install
+```
 
-   ```bash
-   npm install
-   ```
+### 2. Configure the frontend
 
-2. Create `.env.local` and set the API origin:
+Create a `.env.local` file in the client root:
 
-   ```env
-   NEXT_PUBLIC_API_URL=http://localhost:5000
-   NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true
-   ```
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true
+```
 
-3. Start the frontend:
+Use the deployed API origin for `NEXT_PUBLIC_API_URL` when running against production. Do not add private API keys, database credentials, Better Auth secrets or payment credentials to frontend environment variables.
 
-   ```bash
-   npm run dev
-   ```
+### 3. Start the development server
 
-4. Open the local URL printed by Next.js. If port 3000 is busy, the app may start on port 3001.
+```bash
+npm run dev
+```
 
-## Main pages
+Open the local URL printed by Next.js. If port 3000 is already occupied, Next.js may select another available port.
 
-- `/` — public landing page
-- `/register` and `/login` — Better Auth account flows
-- `/marketplace` — crop and harvest batch discovery
-- `/marketplace/[id]` — batch details
-- `/marketplace/[id]/order` — Buyer checkout with SSLCommerz and optional demo payment
-- `/dashboard` — role-aware workspace and profile overview
-- `/dashboard/orders` — Buyer order history and payment retry
-- `/dashboard/payments` — Buyer payment history
-- `/dashboard/profile` — Edit profile details
-- `/about` — How NabannaMart works
-- `/dashboard/batches` — Farmer Group inventory
-- `/dashboard/batches/new` — create a harvest batch
-- `/dashboard/batches/[id]/edit` — edit an owned batch
-- `/dashboard/orders/operator` — manage incoming orders
-- `/dashboard/admin` — Admin platform analytics
-- `/dashboard/admin/batches` — read-only monitoring of all Farmer Group harvest listings
-- `/dashboard/admin/crops` — Admin crop catalog CRUD and activation controls
-- `/dashboard/admin/users` — user directory and Farmer Group verification controls
-- `/dashboard/admin/transactions` — payment transaction monitoring and valid revenue
-- `/dashboard/admin/operators` — verify Farmer Groups
-- `/assistant` — Gemini-powered agricultural information assistant
-
-## Roles
-
-- Buyer (`user`): browse batches, place orders, view order history and use the agricultural assistant.
-- Farmer Group (`operator`): create and manage batches and fulfil orders after Admin verification.
-- Admin (`admin`): verify Farmer Groups and view platform analytics.
-
-## Payment demonstration and order rules
-
-If SSLCommerz sandbox credentials are unavailable, set `NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true` in `.env.local` and `ENABLE_DEMO_PAYMENTS=true` in the server `.env`, then restart both applications. The Buyer sees a clearly labelled Demo pay option in checkout and order history. This records a simulated payment for evaluation only; it does not contact SSLCommerz and no real money is charged.
-
-A paid order cannot be paid a second time. A cancelled order cannot be reopened or reused for a new purchase; the Buyer must create a new order. If a paid order is cancelled, its payment status becomes `refund_pending` for manual refund review. This status does not mean an actual SSLCommerz refund has been issued. Keep demo mode disabled outside demonstrations.
-
-SSLCommerz requires merchant sandbox credentials and a publicly reachable HTTPS callback URL for end-to-end gateway verification.
-
-## Deployment
-
-Deploy the Express API first using the Render Blueprint in the server repository. Then import this client repository into Vercel and configure:
-
-- `NEXT_PUBLIC_API_URL`: the deployed API HTTPS origin (no trailing slash)
-- `NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS`: `true` only if the server demo-payment mode is enabled for evaluation
-
-After Vercel creates the production domain, set that exact origin as the server's `CLIENT_URL` and Better Auth trusted origin, then redeploy the server. The final live URL must be the actual Vercel deployment URL; do not use localhost or a temporary tunnel as the submission URL.
-
-## Validation
-
-Run the project checks before deployment:
+### 4. Run quality checks
 
 ```bash
 npm run lint
 npm run build
 ```
 
-The API must be configured separately. Keep Better Auth, MongoDB, SSLCommerz and Gemini credentials on the server; never add private credentials to this repository or expose them through `NEXT_PUBLIC_*` variables.
+## Main application routes
 
-## Dependencies
+| Route | Description |
+|---|---|
+| `/` | Public landing page |
+| `/register`, `/login` | Account registration and sign-in |
+| `/marketplace` | Crop and harvest batch discovery |
+| `/marketplace/[id]` | Harvest batch details |
+| `/marketplace/[id]/order` | Buyer checkout |
+| `/dashboard` | Role-aware dashboard |
+| `/dashboard/orders` | Buyer order history |
+| `/dashboard/payments` | Buyer payment history |
+| `/dashboard/profile` | Profile management |
+| `/dashboard/batches` | Farmer Group batch management |
+| `/dashboard/batches/new` | Create a harvest batch |
+| `/dashboard/batches/[id]/edit` | Edit an owned batch |
+| `/dashboard/orders/operator` | Operator order queue |
+| `/dashboard/admin` | Admin overview |
+| `/dashboard/admin/operators` | Farmer Group verification |
+| `/dashboard/admin/users` | User directory and verification controls |
+| `/dashboard/admin/batches` | Marketplace-wide batch monitoring |
+| `/dashboard/admin/crops` | Crop catalog management |
+| `/dashboard/admin/transactions` | Transaction monitoring |
+| `/assistant` | Agricultural information assistant |
+| `/about` | About the platform |
 
-Runtime packages: `better-auth`, `next`, `react`, `react-dom`, `react-markdown`, and `remark-gfm`. Development packages: `@tailwindcss/turbopack`, `eslint`, `eslint-config-next`, and `tailwindcss`.
+## Payments and demonstration mode
 
-## Evaluator accounts
+For classroom evaluation when SSLCommerz sandbox credentials are unavailable, demo payments can be enabled on both applications:
 
-Provide the Admin, verified Farmer Group Operator, and Buyer test account credentials privately in the assignment submission form. Do not publish passwords or API secrets in this public repository.
+- API: `ENABLE_DEMO_PAYMENTS=true`
+- Client: `NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS=true`
 
-## Live URL
+Restart the API and rebuild/redeploy the client after changing environment variables. Demo payment is a simulation: it does not contact SSLCommerz and does not charge real money. Keep demo mode disabled outside demonstrations.
 
-Production client: https://nabanna-mart-client.vercel.app/
+For real gateway testing, configure SSLCommerz sandbox credentials and public HTTPS callback URLs on the API. A paid order cannot be paid again. If a paid order is cancelled, its payment is marked `refund_pending` for manual refund review; this status does not mean that an actual gateway refund has been issued.
 
-Production API: https://nabannamart-api.onrender.com/api/health
+## Deployment
+
+The client is deployed on Vercel.
+
+1. Deploy the API using the Render configuration in the server repository.
+2. Configure the API's private environment variables in Render.
+3. Set the Vercel `NEXT_PUBLIC_API_URL` to the deployed API origin, without a trailing slash.
+4. Set `NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS` only when demo payments are enabled on the API.
+5. Set the API `CLIENT_URL` to the exact production Vercel origin and configure the Better Auth trusted origin.
+6. Redeploy and verify sign-in, protected routes, order flows and payment callbacks.
+
+Google OAuth credentials belong only on the server. In Google Cloud, configure the authorized redirect URI as:
+
+```text
+https://nabannamart-api.onrender.com/api/auth/callback/google
+```
+
+For local development, use the matching local API callback URI configured for the local server. Never publish OAuth client secrets.
+
+## Security notes
+
+- Keep `.env` and `.env.local` files out of Git.
+- Store MongoDB, Better Auth, Google OAuth, Gemini and SSLCommerz secrets only in the server environment.
+- Never expose private credentials through `NEXT_PUBLIC_*` variables.
+- Do not publish evaluator passwords or private account details in the repository.
+
+## Evaluator access
+
+Provide the Admin, verified Farmer Group and Buyer test-account details privately through the assignment submission channel. Do not commit passwords or access tokens to this repository.
+
+## Related repository
+
+The Express API, database models, authentication configuration, payment integration and deployment configuration are maintained in the [NabannaMart server repository](https://github.com/saaikot/NabannaMart-server).
