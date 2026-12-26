@@ -25,6 +25,7 @@ export default function MyOrdersPage() {
       failed: "Payment was not completed. You can retry from this order.",
       cancelled: "Payment was cancelled. Your order remains unpaid.",
       review: "Payment was received but needs manual verification. Contact the administrator.",
+      refund_pending: "Payment was validated, but the batch stock was no longer available. Refund processing is pending.",
       pending: "Payment verification is pending. Refresh your orders in a moment.",
     };
     if (status && messages[status]) {
