@@ -52,7 +52,9 @@ export default function AdminBatchesPage() {
   }, [isPending, session, router]);
 
   useEffect(() => {
-    if (session?.user?.role === "admin") loadBatches();
+    if (session?.user?.role !== "admin") return undefined;
+    const timer = setTimeout(() => loadBatches(), 0);
+    return () => clearTimeout(timer);
   }, [session, loadBatches]);
 
   if (isPending || !session) return <main className="dashboard-loading">Loading admin workspace...</main>;
