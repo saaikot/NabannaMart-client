@@ -46,6 +46,9 @@ NabannaMart is a farm-to-home harvest pre-order marketplace built with Next.js. 
 - `/dashboard/orders/operator` — manage incoming orders
 - `/dashboard/admin` — Admin platform analytics
 - `/dashboard/admin/batches` — read-only monitoring of all Farmer Group harvest listings
+- `/dashboard/admin/crops` — Admin crop catalog CRUD and activation controls
+- `/dashboard/admin/users` — user directory and Farmer Group verification controls
+- `/dashboard/admin/transactions` — payment transaction monitoring and valid revenue
 - `/dashboard/admin/operators` — verify Farmer Groups
 - `/assistant` — Gemini-powered agricultural information assistant
 
