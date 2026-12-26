@@ -30,8 +30,13 @@ export default function AdminBatchesPage() {
         headers: { Authorization: `Bearer ${tokenResult.data.token}` },
         cache: "no-store",
       });
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        const responseText = await response.text();
+        throw new Error(`Backend returned a non-JSON response (HTTP ${response.status}). Check the API deployment and NEXT_PUBLIC_API_URL. ${responseText.slice(0, 120)}`);
+      }
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Unable to load batches.");
+      if (!response.ok || !result.success) throw new Error(result.message || `Unable to load batches (HTTP ${response.status}).`);
       setItems(result.data || []);
       setPagination(result.pagination || { total: 0, totalPages: 1 });
     } catch (requestError) {
