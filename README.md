@@ -62,6 +62,15 @@ A paid order cannot be paid a second time. A cancelled order cannot be reopened 
 
 SSLCommerz requires merchant sandbox credentials and a publicly reachable HTTPS callback URL for end-to-end gateway verification.
 
+## Deployment
+
+Deploy the Express API first using the Render Blueprint in the server repository. Then import this client repository into Vercel and configure:
+
+- `NEXT_PUBLIC_API_URL`: the deployed API HTTPS origin (no trailing slash)
+- `NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS`: `true` only if the server demo-payment mode is enabled for evaluation
+
+After Vercel creates the production domain, set that exact origin as the server's `CLIENT_URL` and Better Auth trusted origin, then redeploy the server. The final live URL must be the actual Vercel deployment URL; do not use localhost or a temporary tunnel as the submission URL.
+
 ## Validation
 
 Run the project checks before deployment:
@@ -73,6 +82,14 @@ npm run build
 
 The API must be configured separately. Keep Better Auth, MongoDB, SSLCommerz and Gemini credentials on the server; never add private credentials to this repository or expose them through `NEXT_PUBLIC_*` variables.
 
-## Deployment notes
+## Dependencies
 
-Deploy the Next.js client and Express API separately. Set `NEXT_PUBLIC_API_URL` to the deployed API origin and configure the server's allowed client origin. SSLCommerz requires a publicly reachable HTTPS callback/IPN URL configured in the merchant panel. Use sandbox credentials until payment success, failure, cancellation and IPN handling have been tested.
+Runtime packages: `better-auth`, `next`, `react`, `react-dom`, `react-markdown`, and `remark-gfm`. Development packages: `@tailwindcss/turbopack`, `eslint`, `eslint-config-next`, and `tailwindcss`.
+
+## Evaluator accounts
+
+Provide the Admin, verified Farmer Group Operator, and Buyer test account credentials privately in the assignment submission form. Do not publish passwords or API secrets in this public repository.
+
+## Live URL
+
+Pending production deployment. Replace this line with the actual Vercel production URL before final submission.
