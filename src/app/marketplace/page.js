@@ -47,11 +47,14 @@ function MarketplaceContent() {
     const selected = searchParams.get("category") || "all";
     const selectedSort = searchParams.get("sort") || "newest";
     const selectedPage = Math.max(1, Number.parseInt(searchParams.get("page") || "1", 10) || 1);
-    setCategory(categories.some((item) => item.id === selected) ? selected : "all");
-    setSearch(searchParams.get("search") || "");
-    setDistrict(searchParams.get("district") || "");
-    setSort(["newest", "price_asc", "price_desc", "harvest_soonest"].includes(selectedSort) ? selectedSort : "newest");
-    setPage(selectedPage);
+    const timer = setTimeout(() => {
+      setCategory(categories.some((item) => item.id === selected) ? selected : "all");
+      setSearch(searchParams.get("search") || "");
+      setDistrict(searchParams.get("district") || "");
+      setSort(["newest", "price_asc", "price_desc", "harvest_soonest"].includes(selectedSort) ? selectedSort : "newest");
+      setPage(selectedPage);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [searchParams]);
 
   const pushFilters = (updates) => {
