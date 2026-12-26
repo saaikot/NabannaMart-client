@@ -44,7 +44,7 @@ export default function PlaceOrderPage() {
   const batchIsOrderable = Boolean(batch && batch.status === "available" && Number(batch.availableQuantity) > 0);
   const total = useMemo(() => {
     const count = Number(quantity);
-    return batch && Number.isInteger(count) && count > 0 ? batch.price * count : 0;
+    return batch && Number.isInteger(count) && count > 0 ? batch.price * count + Number(batch.deliveryCharge || 0) : 0;
   }, [batch, quantity]);
 
   const placeOrder = async (event) => {
@@ -171,8 +171,8 @@ export default function PlaceOrderPage() {
                 <div className="checkout-section-title"><span>01</span><div><h2>Delivery information</h2><p>Where should the farmer deliver your order?</p></div></div>
                 <div className="checkout-fields">
                   <label className="checkout-field">Quantity <span>({batch.unit})</span>
-                    <input type="number" min="1" max={batch.availableQuantity} step="1" required value={quantity} onChange={(event) => setQuantity(event.target.value)} disabled={!batchIsOrderable} />
-                    <small>Available: {batch.availableQuantity} {batch.unit}</small>
+                    <input type="number" min={batch.minOrderKg || 1} max={batch.availableQuantity} step="1" required value={quantity} onChange={(event) => setQuantity(event.target.value)} disabled={!batchIsOrderable} />
+                    <small>Minimum: {batch.minOrderKg || 1} {batch.unit} · Available: {batch.availableQuantity} {batch.unit}</small>
                   </label>
                   <label className="checkout-field">Contact phone
                     <input type="tel" minLength="7" maxLength="24" required value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="01XXXXXXXXX" disabled={!batchIsOrderable} />
@@ -183,7 +183,7 @@ export default function PlaceOrderPage() {
                 </div>
                 {error && <p className="auth-error">{error}</p>}
                 {!batchIsOrderable && <div className="checkout-unavailable">This batch is no longer available for ordering. It may be sold out or its harvest date may have passed. Please return to the marketplace and choose another batch.</div>}
-                <button className="checkout-submit" type="submit" disabled={!batchIsOrderable || submitting || !Number.isInteger(Number(quantity)) || Number(quantity) < 1 || Number(quantity) > batch.availableQuantity}>
+                <button className="checkout-submit" type="submit" disabled={!batchIsOrderable || submitting || !Number.isInteger(Number(quantity)) || Number(quantity) < (batch.minOrderKg || 1) || Number(quantity) > batch.availableQuantity}>
                   {submitting ? "Placing order..." : "Confirm order"}
                   <span>→</span>
                 </button>
@@ -196,7 +196,7 @@ export default function PlaceOrderPage() {
                 <div className="checkout-summary-price">{formatPrice(batch.price)} <small>/ {batch.unit}</small></div>
                 <div className="checkout-summary-row"><span>Quantity</span><strong>{Number(quantity) > 0 ? quantity : "—"} {batch.unit}</strong></div>
                 <div className="checkout-summary-row"><span>Price per {batch.unit}</span><strong>{formatPrice(batch.price)}</strong></div>
-                <div className="checkout-summary-total"><span>Total</span><strong>{formatPrice(total)}</strong></div>
+                <div className="checkout-summary-row"><span>Delivery charge</span><strong>{formatPrice(batch.deliveryCharge || 0)}</strong></div><div className="checkout-summary-total"><span>Total</span><strong>{formatPrice(total)}</strong></div>
                 <div className="checkout-stock"><span className={batchIsOrderable ? "checkout-stock-dot" : "checkout-stock-dot is-offline"} />{batchIsOrderable ? `${batch.availableQuantity} ${batch.unit} currently available` : "Currently unavailable"}</div>
               </aside>
             </div>
