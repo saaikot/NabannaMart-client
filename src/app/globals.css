@@ -1297,3 +1297,15 @@ a {
 .admin-confirm-dialog p{margin:0 0 20px;color:#58665b;line-height:1.6}
 .admin-confirm-dialog .operator-workspace-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 @media(max-width:640px){.admin-data-form{padding:16px}.admin-batch-filters{grid-template-columns:1fr}.admin-confirm-dialog{padding:20px}}
+
+
+.admin-data-form label{display:grid;gap:7px;color:#355340;font-size:.9rem;font-weight:600}
+.admin-data-form label input,.admin-data-form label textarea{font:inherit;font-weight:400}
+.not-found-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center;background:#f7f6ee;color:#173d2b}
+.not-found-page h1{max-width:720px;margin:0;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.045em}
+.not-found-page p{max-width:520px;color:#617065;line-height:1.7}
+.not-found-art{position:relative;width:180px;height:140px;display:grid;place-items:center;border-radius:48% 52% 42% 58%;background:#e4ecd9}
+.not-found-art span{font-size:4.4rem;z-index:1}
+.not-found-art i{position:absolute;bottom:18px;width:28px;height:9px;border-radius:50%;background:#b6c9a8}
+.not-found-art i:nth-child(2){left:28px}.not-found-art i:nth-child(3){right:30px}.not-found-art i:nth-child(4){bottom:34px;left:76px}
+@media(max-width:700px){.admin-overview-header nav{flex-wrap:wrap;gap:10px}.admin-overview-header nav a{font-size:.82rem}}
