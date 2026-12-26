@@ -15,6 +15,8 @@ export default function MyOrdersPage() {
   const [error, setError] = useState("");
   const [payingOrderId, setPayingOrderId] = useState("");
   const [paymentNotice, setPaymentNotice] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     const status = new URLSearchParams(window.location.search).get("payment");
@@ -53,12 +55,12 @@ export default function MyOrdersPage() {
       } catch (requestError) {
         if (active) setError(requestError.message || "Unable to load orders.");
       } finally {
-        if (active) setLoading(false);
+        if (active) { setLoading(false); setRefreshing(false); }
       }
     };
     loadOrders();
     return () => { active = false; };
-  }, [isPending, session]);
+  }, [isPending, session, refreshKey]);
 
   const demoPayment = async (orderId) => {
     setError("");
@@ -111,7 +113,7 @@ export default function MyOrdersPage() {
       <section className="dashboard-content">
         <span className="section-kicker">BUYER ACCOUNT</span>
         <h1>My orders</h1>
-        <p className="dashboard-intro">Track the harvest batches you have ordered.</p>
+        <div className="buyer-orders-toolbar"><p className="dashboard-intro">Track payment and delivery progress for your harvest orders.</p><button type="button" className="buyer-refresh-button" onClick={() => { setRefreshing(true); setRefreshKey((value) => value + 1); }} disabled={loading || refreshing}>{refreshing ? "Refreshing..." : "↻ Refresh orders"}</button></div>
         {paymentNotice && <div className="marketplace-message">{paymentNotice}</div>}
         {error && <p className="auth-error">{error}</p>}
         {loading ? <div className="marketplace-message">Loading your orders...</div> : orders.length === 0 ? (
@@ -123,6 +125,10 @@ export default function MyOrdersPage() {
                 <div className="buyer-order-heading"><div><span className="crop-origin">{order.orderNumber}</span><h2>{order.batchTitle}</h2></div><span className={`order-status order-status-${order.paymentStatus}`}>{order.paymentStatus}</span></div>
                 <p>{order.cropName} · {order.district} · Farmer Group: {order.operatorName}</p>
                 <div className="buyer-order-meta"><span>{order.quantity} {order.unit}</span><strong>{formatPrice(order.totalAmount)}</strong><span>{new Date(order.createdAt).toLocaleDateString("en-GB")}</span><span>Order: {order.status}</span></div>
+                <div className="buyer-order-tracking" aria-label={`Order progress: ${order.status}`}>
+                  <div className="buyer-tracking-heading"><span>DELIVERY PROGRESS</span><strong className={`buyer-current-status buyer-current-${order.status}`}>{order.status.replaceAll("_", " ")}</strong></div>
+                  {order.status === "cancelled" ? <div className="buyer-cancelled-state"><span>!</span><div><strong>Order cancelled</strong><p>This order will not move through delivery. Contact the farmer group if you need more information.</p></div></div> : <ol className="buyer-tracking-steps">{[["pending", "Order placed"], ["confirmed", "Confirmed"], ["processing", "Preparing"], ["completed", "Completed"]].map(([status, label], index) => { const stages = ["pending", "confirmed", "processing", "completed"]; const currentIndex = stages.indexOf(order.status); const done = currentIndex >= index; const active = currentIndex === index; return <li className={`buyer-tracking-step${done ? " is-done" : ""}${active ? " is-current" : ""}`} key={status}><span className="buyer-step-marker">{done ? "✓" : index + 1}</span><span>{label}</span></li>; })}</ol>}
+                </div>
                 {order.paymentStatus !== "paid" && order.status !== "cancelled" && <button type="button" className="checkout-submit order-pay-button" onClick={() => retryPayment(order._id)} disabled={payingOrderId === order._id}>{payingOrderId === order._id ? "Connecting..." : "Pay now"}<span>→</span></button> }
                 {process.env.NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS === "true" && order.paymentStatus !== "paid" && order.status !== "cancelled" && <button type="button" className="checkout-submit order-pay-button" onClick={() => demoPayment(order._id)} disabled={payingOrderId === order._id}>{payingOrderId === order._id ? "Processing..." : "Demo pay"}<span>→</span></button>}
               </article>
