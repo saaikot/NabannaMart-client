@@ -1283,3 +1283,17 @@ a {
 .order-pay-secondary{min-width:0}
 .order-demo-note{margin-top:18px}
 @media(max-width:620px){.buyer-order-actions{display:grid;grid-template-columns:1fr}.buyer-order-pay-primary,.buyer-order-pay-secondary{width:100%;min-height:46px}.order-success-actions{grid-template-columns:1fr}.order-view-link{grid-column:auto}}
+
+
+.admin-data-form{display:grid;gap:14px;padding:22px;margin:24px 0;border:1px solid rgba(35,73,51,.16);border-radius:18px;background:#fffdf8;box-shadow:0 10px 30px rgba(26,54,36,.05)}
+.admin-data-form h2{font-size:1.15rem;font-weight:700;color:#173d2b}
+.admin-data-form input,.admin-data-form select,.admin-data-form textarea{width:100%;min-width:0;padding:12px 14px;border:1px solid #d8dfd3;border-radius:10px;background:#fff;color:#20372a}
+.admin-data-form textarea{min-height:90px;resize:vertical}
+.admin-data-form button,.operator-workspace-card button{padding:9px 14px;border:1px solid #cbd8ca;border-radius:9px;background:#f5f8f1;color:#214c32;font-weight:600}
+.admin-data-form button:disabled{opacity:.55;cursor:not-allowed}
+.admin-confirm-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(12,28,18,.55)}
+.admin-confirm-dialog{width:min(100%,440px);padding:26px;border-radius:18px;background:#fffdf8;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.admin-confirm-dialog h2{margin:0 0 10px;font-size:1.25rem;color:#173d2b}
+.admin-confirm-dialog p{margin:0 0 20px;color:#58665b;line-height:1.6}
+.admin-confirm-dialog .operator-workspace-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@media(max-width:640px){.admin-data-form{padding:16px}.admin-batch-filters{grid-template-columns:1fr}.admin-confirm-dialog{padding:20px}}
