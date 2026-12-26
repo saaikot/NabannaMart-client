@@ -139,7 +139,7 @@ export default function PlaceOrderPage() {
                   {submitting ? "Placing order..." : "Confirm order"}
                   <span>→</span>
                 </button>
-                <p className="checkout-disclaimer">Your order will be recorded as unpaid. Online payment will be available in a later update.</p>
+                <p className="checkout-disclaimer">After confirming your order, you can pay securely through SSLCommerz. Your order amount is calculated and verified by the server.</p>
               </form>
               <aside className="checkout-summary">
                 <span className="checkout-summary-label">ORDER SUMMARY</span>
