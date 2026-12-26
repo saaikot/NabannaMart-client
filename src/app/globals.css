@@ -1309,3 +1309,12 @@ a {
 .not-found-art i{position:absolute;bottom:18px;width:28px;height:9px;border-radius:50%;background:#b6c9a8}
 .not-found-art i:nth-child(2){left:28px}.not-found-art i:nth-child(3){right:30px}.not-found-art i:nth-child(4){bottom:34px;left:76px}
 @media(max-width:700px){.admin-overview-header nav{flex-wrap:wrap;gap:10px}.admin-overview-header nav a{font-size:.82rem}}
+
+
+/* Google OAuth action on authentication pages */
+.auth-divider{display:flex;align-items:center;gap:12px;margin:19px 0 13px;color:#929b90;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.auth-divider:before,.auth-divider:after{height:1px;flex:1;background:#e7e9df;content:""}
+.auth-google-submit{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:50px;padding:0 17px;border:1px solid #dfe4d9;border-radius:4px;background:#fff;color:#294833;font-size:12px;font-weight:750;cursor:pointer;transition:border-color .2s,background .2s}
+.auth-google-submit:hover:not(:disabled){border-color:#aebda9;background:#f8faf6}
+.auth-google-submit:disabled{opacity:.6;cursor:wait}
+.auth-google-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid #e7e9df;border-radius:50%;color:#4285f4;font-size:15px;font-weight:800}
