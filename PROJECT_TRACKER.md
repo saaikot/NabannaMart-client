@@ -345,3 +345,12 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - `npm run seed:marketplace` stopped safely before seeding because fewer than two verified Farmer Group accounts exist. The script's prerequisite is intentional; register a second Farmer Group account and verify it through the Admin review page, then rerun the seed.
 - No seed data was inserted by this failed run. Do not bypass the verification prerequisite or fabricate paid orders.
 - Next: create and Admin-verify the second Farmer Group account; rerun marketplace seed; confirm available batch count; then test Buyer order placement and Admin analytics.
+
+
+## 38. Marketplace seed completed — 2026-12-26
+
+- User successfully reran `npm run seed:marketplace`; the script reported: `Marketplace seed completed: 12 batches across two verified operators.`
+- This confirms the two-verified-operator prerequisite is now satisfied and the seed script inserted/updated its 12 demo batch records.
+- Next verification: query `GET /api/batches` and inspect `pagination.total` plus visible batch availability. Public listing excludes sold-out and expired records, so the visible count is expected to be lower than the 12 seeded records.
+- User also observed that login/logout in two tabs of the same browser profile at `http://localhost:3001` is shared. This is expected cookie-based session behavior: tabs on the same origin share the browser's Better Auth session; logging out in one tab invalidates it for the others. Separate independent sessions require a different browser profile or a separate browser.
+- Server startup emitted a Better Auth warning `User not found` once. The seed subsequently completed successfully; investigate this warning only if it repeats during normal login/session requests or causes an actual auth failure.
