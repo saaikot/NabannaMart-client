@@ -81,7 +81,7 @@ export default function AdminBatchesPage() {
             <option value="expired">Expired</option>
           </select>
         </div>
-        <p className="dashboard-intro">{pagination.total} batches found</p>
+        <p className="dashboard-intro">{error ? "Batch count unavailable" : `${pagination.total} batches found`}</p>
         {error && <p className="auth-error" role="alert">{error}</p>}
         {loading ? <p>Loading marketplace batches...</p> : items.length === 0 ? (
           <div className="marketplace-empty"><h3>No batches found</h3><p>Try changing the search term or status filter.</p></div>
