@@ -1256,3 +1256,30 @@ a {
 .buyer-cancelled-state strong{color:#8d3b31;font-size:12px}
 .buyer-cancelled-state p{margin:4px 0 0;color:#98736e;font-size:10px;line-height:1.6}
 @media(max-width:620px){.buyer-orders-toolbar{align-items:flex-start;flex-direction:column}.buyer-refresh-button{width:100%}.buyer-order-tracking{padding:15px 10px}.buyer-tracking-step{font-size:9px}.buyer-tracking-step:not(:last-child):after{left:calc(50% + 15px);width:calc(100% - 30px)}.buyer-step-marker{width:24px;height:24px}.buyer-tracking-step:not(:last-child):after{top:11px}}
+
+
+/* Clear payment and fulfilment status hierarchy */
+.order-status-pending{background:#fff5df;color:#8a6726}
+.order-status-unpaid{background:#f3f1e9;color:#71664b}
+.buyer-order-meta time{color:#536357;font-size:11px;font-weight:650}
+.buyer-payment-state{display:grid;gap:4px;margin-top:14px;padding:12px 14px;border:1px solid #e8ede4;border-radius:9px;background:#f8faf6}
+.buyer-payment-state strong{color:#52664f;font-size:11px;font-weight:800}
+.buyer-payment-state span{color:#758174;font-size:10px;line-height:1.6}
+.buyer-payment-state.is-failed{border-color:#f0d8d2;background:#fff7f5}
+.buyer-payment-state.is-failed strong{color:#a43d32}
+.buyer-payment-state.is-failed span{color:#8f6c65}
+.buyer-payment-state.is-pending{border-color:#eee2c8;background:#fffcf5}
+.buyer-payment-state.is-pending strong{color:#896b32}
+.buyer-order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.buyer-order-pay-primary,.buyer-order-pay-secondary{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:0 17px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+.buyer-order-pay-primary{flex:1 1 190px;border:1px solid #173e2b;background:#173e2b;color:#fff;box-shadow:0 5px 12px #173e2b16}
+.buyer-order-pay-primary:hover:not(:disabled){transform:translateY(-1px);background:#28573b;box-shadow:0 8px 17px #173e2b20}
+.buyer-order-pay-primary span{color:#d8c391;font-size:16px}
+.buyer-order-pay-secondary{flex:0 1 150px;border:1px solid #d8e3d4;background:#fff;color:#426248}
+.buyer-order-pay-secondary:hover:not(:disabled){border-color:#a9bea4;background:#f5f8f2}
+.buyer-order-pay-primary:disabled,.buyer-order-pay-secondary:disabled{opacity:.58;cursor:wait;transform:none}
+.order-success-copy h1{max-width:100%;overflow-wrap:anywhere}
+.order-success-actions{grid-template-columns:minmax(0,1fr) minmax(190px,.7fr);gap:12px}
+.order-pay-secondary{min-width:0}
+.order-demo-note{margin-top:18px}
+@media(max-width:620px){.buyer-order-actions{display:grid;grid-template-columns:1fr}.buyer-order-pay-primary,.buyer-order-pay-secondary{width:100%;min-height:46px}.order-success-actions{grid-template-columns:1fr}.order-view-link{grid-column:auto}}
