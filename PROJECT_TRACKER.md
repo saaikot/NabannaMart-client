@@ -363,3 +363,13 @@ Every completed and tested milestone must be committed and pushed. Avoid accumul
 - The 12 seeded records include different listing states; the public endpoint correctly exposes the 8 currently available listings while sold-out and expired records are excluded.
 - Marketplace seed and public batch-list API are now verified against the local MongoDB database.
 - Next: test Buyer checkout/order creation and buyer order history; then verify Operator order management and Admin analytics. Payment remains unverified until SSLCommerz sandbox callbacks are tested.
+
+
+## 40. SSLCommerz checkout and return-status UI — 2026-12-26
+
+- Confirmed the existing client checkout already creates an order first, then calls the authenticated `POST /api/payments/initiate` endpoint and redirects the Buyer to the hosted SSLCommerz payment URL. The order-history page also supports retrying unpaid/failed payments.
+- Replaced the outdated checkout note claiming online payment would be added later. It now explains that payment is handled through SSLCommerz and the server verifies the amount.
+- Added a visible payment-return message on Buyer order history for success, failed, cancelled, manual review and pending verification outcomes.
+- Client commits: `8dc58b8` (checkout payment guidance), `ef51297` (payment return status messages).
+- The server-side payment route and callback validation are already present and mounted. Live sandbox verification is still blocked until valid SSLCommerz sandbox Store ID/password are configured in the private server `.env`, and `SERVER_PUBLIC_URL` points to a publicly reachable HTTPS tunnel/deployment. A localhost URL cannot receive gateway callbacks.
+- After pulling, run client lint/build and server syntax check. Then test gateway session creation and the complete sandbox success/fail/cancel return flow. Never set `SSLCOMMERZ_IS_LIVE=true` for this assignment test and never commit merchant credentials.
