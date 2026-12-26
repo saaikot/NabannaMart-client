@@ -48,8 +48,8 @@ export default function AuthPanel({ mode = "login" }) {
     try {
       const result = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/dashboard",
-        errorCallbackURL: isRegister ? "/register" : "/login",
+        callbackURL: `${window.location.origin}/dashboard`,
+        errorCallbackURL: `${window.location.origin}${isRegister ? "/register" : "/login"}`,
       });
 
       if (result?.error) {
@@ -97,7 +97,7 @@ export default function AuthPanel({ mode = "login" }) {
             district: form.district,
             role: form.role,
             farmName: form.role === "operator" ? form.farmName.trim() : "",
-            callbackURL: "/dashboard",
+            callbackURL: `${window.location.origin}/dashboard`,
           })
         : await authClient.signIn.email({
             email: form.email.trim().toLowerCase(),
