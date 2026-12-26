@@ -42,7 +42,6 @@ export default function PlaceOrderPage() {
   }, [params.id]);
 
   const batchIsOrderable = Boolean(batch && batch.status === "available" && Number(batch.availableQuantity) > 0);
-
   const total = useMemo(() => {
     const count = Number(quantity);
     return batch && Number.isInteger(count) && count > 0 ? batch.price * count : 0;
@@ -86,7 +85,7 @@ export default function PlaceOrderPage() {
       if (!response.ok || !result.success) throw new Error(result.message || "Demo payment could not be completed.");
       router.push("/dashboard/orders?payment=success&mode=demo");
     } catch (requestError) {
-      setPaymentError(requestError.message || "Unable to complete demo payment.");
+      setPaymentError(requestError.message || "Unable to complete the demo payment.");
       setPaymentStarting(false);
     }
   };
@@ -118,21 +117,47 @@ export default function PlaceOrderPage() {
     <main className="marketplace-page">
       <SiteHeader />
       <section className="container batch-detail-content">
-        <Link href={`/marketplace/${params.id}`} className="auth-back">← Back to batch</Link>
+        <Link href={success ? "/marketplace" : `/marketplace/${params.id}`} className="auth-back">{success ? "← Continue browsing" : "← Back to batch"}</Link>
         {loading ? <div className="marketplace-message">Loading order details...</div> : error && !batch ? (
           <div className="marketplace-message error">{error}</div>
         ) : success ? (
-          <article className="batch-detail-card">
-            <span className="section-kicker">ORDER RECEIVED</span>
-            <h1>Your order has been placed.</h1>
-            <p className="batch-detail-description">Order number: <strong>{success.orderNumber}</strong></p>
-            <div className="batch-detail-price">{formatPrice(success.totalAmount)}</div>
-            <p className="batch-detail-note">Your order is saved. Continue to the secure payment page to complete checkout.</p>
-            {paymentError && <p className="auth-error">{paymentError}</p>}
-            <button type="button" className="checkout-submit" onClick={startPayment} disabled={paymentStarting}>{paymentStarting ? "Connecting to SSLCommerz..." : "Pay securely with SSLCommerz"}<span>→</span></button>
-            {process.env.NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS === "true" && <button type="button" className="checkout-submit" onClick={startDemoPayment} disabled={paymentStarting}> {paymentStarting ? "Processing..." : "Pay with Demo Mode"}<span>→</span></button>}
-            {process.env.NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS === "true" && <p className="checkout-disclaimer">Demo mode simulates a successful payment for evaluation. No real money is charged.</p>}
-            <Link href="/dashboard/orders" className="dashboard-action-link">View my orders</Link>
+          <article className="order-success-card">
+            <div className="order-success-topline">
+              <span className="order-success-icon" aria-hidden="true">✓</span>
+              <span className="section-kicker">ORDER RECEIVED</span>
+            </div>
+            <div className="order-success-copy">
+              <h1>Your order is confirmed.</h1>
+              <p>Your harvest selection has been saved. Complete payment securely to move your order forward.</p>
+            </div>
+            <div className="order-success-summary">
+              <div>
+                <span className="order-success-label">ORDER NUMBER</span>
+                <strong className="order-success-number">{success.orderNumber}</strong>
+              </div>
+              <div className="order-success-amount">
+                <span className="order-success-label">TOTAL TO PAY</span>
+                <strong>{formatPrice(success.totalAmount)}</strong>
+              </div>
+            </div>
+            <div className="order-success-secure-note">
+              <span aria-hidden="true">▣</span>
+              <p><strong>Secure checkout</strong><br />You will be redirected to SSLCommerz to complete your sandbox payment.</p>
+            </div>
+            {paymentError && <p className="auth-error" role="alert">{paymentError}</p>}
+            <div className="order-success-actions">
+              <button type="button" className="order-pay-primary" onClick={startPayment} disabled={paymentStarting}>
+                <span>{paymentStarting ? "Connecting to SSLCommerz..." : "Continue to secure payment"}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              {process.env.NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS === "true" && (
+                <button type="button" className="order-pay-secondary" onClick={startDemoPayment} disabled={paymentStarting}>
+                  {paymentStarting ? "Please wait..." : "Use demo payment instead"}
+                </button>
+              )}
+              <Link href="/dashboard/orders" className="order-view-link">View my orders <span aria-hidden="true">→</span></Link>
+            </div>
+            {process.env.NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS === "true" && <p className="order-demo-note">Demo payment is for project evaluation only. No real money is charged.</p>}
           </article>
         ) : batch && (
           <article className="checkout-shell">
