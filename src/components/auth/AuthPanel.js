@@ -41,6 +41,26 @@ export default function AuthPanel({ mode = "login" }) {
     setForm((current) => ({ ...current, [name]: value }));
   };
 
+  const signInWithGoogle = async () => {
+    setError("");
+    setLoading(true);
+
+    try {
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/dashboard",
+        errorCallbackURL: isRegister ? "/register" : "/login",
+      });
+
+      if (result?.error) {
+        setError(result.error.message || "Google sign-in failed. Please try again.");
+      }
+    } catch (requestError) {
+      setError(requestError.message || "Unable to start Google sign-in.");
+      setLoading(false);
+    }
+  };
+
   const submit = async (event) => {
     event.preventDefault();
     setError("");
@@ -172,6 +192,18 @@ export default function AuthPanel({ mode = "login" }) {
             <span>↗</span>
           </button>
         </form>
+
+        <div className="auth-divider"><span>OR CONTINUE WITH</span></div>
+        <button
+          className="auth-google-submit"
+          type="button"
+          onClick={signInWithGoogle}
+          disabled={loading}
+        >
+          <span className="auth-google-mark">G</span>
+          {loading ? "Connecting..." : "Continue with Google"}
+          <span aria-hidden="true">↗</span>
+        </button>
 
         <p className="auth-switch">
           {isRegister ? "Already have an account?" : "New to NabannaMart?"}{" "}
