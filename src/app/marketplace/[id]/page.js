@@ -43,7 +43,7 @@ export default function BatchDetailsPage() {
             <h1>{batch.title}</h1>
             <p className="batch-detail-description">{batch.description}</p>
             <div className="batch-detail-price">{formatPrice(batch.price)} <small>/ {batch.unit}</small></div>
-            <div className="dashboard-profile batch-detail-facts">
+            <div className="dashboard-profile batch-detail-facts"><div><span>Minimum order</span><strong>{batch.minOrderKg || 1} {batch.unit}</strong></div><div><span>Delivery charge</span><strong>{formatPrice(batch.deliveryCharge || 0)}</strong></div>
               <div><span>Available quantity</span><strong>{batch.availableQuantity} {batch.unit}</strong></div>
               <div><span>Harvest date</span><strong>{new Date(batch.harvestDate).toLocaleDateString("en-GB")}</strong></div>
               <div><span>Farmer group</span><strong>{batch.operatorName}</strong></div>
