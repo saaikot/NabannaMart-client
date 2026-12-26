@@ -70,6 +70,27 @@ export default function PlaceOrderPage() {
     }
   };
 
+  const startDemoPayment = async () => {
+    if (!success?._id) return;
+    setPaymentError("");
+    setPaymentStarting(true);
+    try {
+      const tokenResult = await authClient.token();
+      if (tokenResult.error || !tokenResult.data?.token) throw new Error("Could not authenticate demo payment.");
+      const response = await fetch(`${API_URL}/api/payments/demo`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenResult.data.token}` },
+        body: JSON.stringify({ orderId: success._id }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Demo payment could not be completed.");
+      router.push("/dashboard/orders?payment=success&mode=demo");
+    } catch (requestError) {
+      setPaymentError(requestError.message || "Unable to complete demo payment.");
+      setPaymentStarting(false);
+    }
+  };
+
   const startPayment = async () => {
     if (!success?._id) return;
     setPaymentError("");
@@ -109,6 +130,8 @@ export default function PlaceOrderPage() {
             <p className="batch-detail-note">Your order is saved. Continue to the secure payment page to complete checkout.</p>
             {paymentError && <p className="auth-error">{paymentError}</p>}
             <button type="button" className="checkout-submit" onClick={startPayment} disabled={paymentStarting}>{paymentStarting ? "Connecting to SSLCommerz..." : "Pay securely with SSLCommerz"}<span>→</span></button>
+            {process.env.NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS === "true" && <button type="button" className="checkout-submit" onClick={startDemoPayment} disabled={paymentStarting}> {paymentStarting ? "Processing..." : "Pay with Demo Mode"}<span>→</span></button>}
+            {process.env.NEXT_PUBLIC_ENABLE_DEMO_PAYMENTS === "true" && <p className="checkout-disclaimer">Demo mode simulates a successful payment for evaluation. No real money is charged.</p>}
             <Link href="/dashboard/orders" className="dashboard-action-link">View my orders</Link>
           </article>
         ) : batch && (
