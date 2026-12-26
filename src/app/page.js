@@ -2,13 +2,14 @@
 import Link from "next/link";
 import SiteHeader from "@/components/layout/SiteHeader";
 import { GuestOnly } from "@/components/layout/SessionActions";
+import FeaturedBatches from "@/components/marketplace/FeaturedBatches";
 
 const categories = [
   { icon: "🌾", name: "Rice & Grains", bn: "চাল ও শস্য", slug: "grains" },
   { icon: "🥔", name: "Vegetables", bn: "শাকসবজি", slug: "vegetables" },
   { icon: "🥭", name: "Fresh Fruits", bn: "তাজা ফল", slug: "fruits" },
   { icon: "🫘", name: "Pulses", bn: "ডাল ও বীজ", slug: "pulses" },
-  { icon: "🌶️", name: "Spices", bn: "মসলা" },
+  { icon: "🌶️", name: "Spices", bn: "মসলা", slug: "spices" },
   { icon: "🥬", name: "Organic Produce", bn: "জৈব পণ্য", slug: "organic" },
 ];
 
@@ -136,6 +137,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FeaturedBatches />
 
       <section className="story-section" id="about">
         <div className="container story-grid">
