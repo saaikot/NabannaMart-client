@@ -73,8 +73,7 @@ export default function MyOrdersPage() {
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Demo payment could not be completed.");
-      router.replace("/dashboard/orders?payment=success&mode=demo");
-      window.location.reload();
+      window.location.assign("/dashboard/orders?payment=success&mode=demo");
     } catch (requestError) {
       setError(requestError.message || "Unable to complete demo payment.");
       setPayingOrderId("");
