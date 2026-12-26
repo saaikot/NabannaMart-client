@@ -15,13 +15,15 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!isPending && !session) router.replace("/login");
-    if (session?.user) setForm({
+    if (!session?.user) return undefined;
+    const timer = setTimeout(() => setForm({
       name: session.user.name || "",
       phone: session.user.phone || "",
       district: session.user.district || "",
       address: session.user.address || "",
       farmName: session.user.farmName || "",
-    });
+    }), 0);
+    return () => clearTimeout(timer);
   }, [isPending, session, router]);
 
   const submit = async (event) => {
